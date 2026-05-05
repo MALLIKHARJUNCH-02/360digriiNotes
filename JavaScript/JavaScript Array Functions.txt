@@ -1,0 +1,100 @@
+JavaScript Array Functions
+--------------------------
+
+let array = [];
+
+array.push();           -> Insert At end
+
+array.unshift();        -> insert At begin
+
+array.pop();            -> Delete at end
+
+array.shift();          -> Delete at begin
+
+
+
+
+let array = [10, 20, 30, 40];
+
+arry.splice(startIndex, removedCount, element1ToBeAdd, element1ToBeAdd, element1ToBeAdd, ....);
+
+
+StartIndex -> Index for add or delete
+removedCount -> count of number of elements want to delete
+
+element1toBeAdd, ... -> elements to add
+
+
+let array = [10, 20, 30, 40];
+console.log(`Array Length ${array.length}`)
+array.splice(array.length, 0, 1, 2, 3, 4);
+console.log(`Array Length ${array.length}`)
+console.log(array)
+array.splice(5, 2, 100, 200, 300);
+console.log(array)
+
+
+output
+
+Array Length 4
+Array Length 8
+[
+  10, 20, 30, 40,
+   1,  2,  3,  4
+]
+[
+   10,  20,  30, 40, 1,
+  100, 200, 300,  4
+]
+
+
+
+
+
+array.slice();
+array.indexof();
+array.includes();
+array.join();
+array.sort();
+array.reverse();
+
+
+
+let array = [1, 5, 3, 4, 10, 6, 20, 7, 30, 8, 40];
+
+console.log(array.slice(0)); // [ 1,  5, 3,  4, 10, 6, 20, 7, 30,  8, 40]
+console.log(array.slice(2));
+
+console.log(array.slice(5));
+
+console.log(array.indexOf(10));
+console.log(array.indexOf(100));
+
+console.log(array.includes(6));
+console.log(array.includes(100));
+
+let array2 = array.sort((a, b) => a - b);
+console.log(`Sort Function [ ${array2} ]`);
+
+
+// Create a new array with even numbers
+
+// Filter
+let array3 = array.filter((a) => a % 2 ==0);
+
+console.log(`Filter function ${array3}`);
+
+// map
+let array4 = array.map((a) => a + 5);
+
+console.log(`map Function ${array4}`);
+
+//reduce
+let array5 = array.reduce((a, b) => a + b, 0 );
+
+console.log(`Reduce Function ${array5}`);
+
+// filter ele > 5
+let array6 = array.filter((a) => a > 5);
+
+console.log(`Filter Function ${array6}`);

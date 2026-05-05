@@ -1,0 +1,659 @@
+1) c-language
+
+2) java
+   i. core java 
+   ii. advance java (jdbc, servlet, jsp, jstl)
+   iii. frameworks (hibernate, spring with spring boot)
+   iv. tools (maven, junit, log4j, git, github etc)
+
+3) sql, database
+
+4) html, css, javascript, xml
+
+software company
+|- software engineer
+   |- 3 things are required
+
+1. degree
+2. communication
+3. 2 programming languages (c-language, java)
+
+----------------------------------------------------------------------------
+
+c-language
+----------
+what is c-language?
+--> c is a programming language, high level language and procedure oriented
+    programming language.
+
+what is a program?
+--> a program is a set of instructions and a program is written to perform
+    some task or operation.
+
+#include<stdio.h>
+#include<conio.h>
+
+int main()
+{
+   int a = 10; --> instruction
+   int b = 20;
+   int c;
+   clrscr();
+   c = a + b;
+   printf("%d",c);
+   return 0;
+}
+
+c -> programming language -> programs -> software/application -> task
+
+--> c is a programming language using which we write programs to develop
+    or build software or application and we use software or application
+    to perform some task.
+
+--> as c-language uses english words and it is user-friendly that's why
+    c-language is called as high level language.
+
+computer languages
+------------------
+--> computer languages are divided into 2 types
+
+1. high level languages
+2. low level languages
+   i. assembly language
+   ii. binary language (machine language)
+
+--> the language which uses english words and which is user-friendly is
+    called as high level language.
+
+    ex: c, c++, java, .net, python etc
+
+--> the language which uses special symbols (MNEMONICS) is called as 
+    assembly language.
+
+--> the language which uses only 0's and 1's is called as binary language
+    or machine language.
+
+--> only machine understands binary language or machine language.
+
+translators
+-----------
+what is a translator?
+--> a translator is a software or a program which converts (translates) one
+    language into another language.
+
+--> there are 3 translators
+
+1. compiler
+2. interpreter
+3. assembler
+
+--> compiler is a translator which converts high level language into binary
+    language or machine language.
+
+--> compiler checks and reports errors.
+
+--> interpreter is a translator which converts high level language into
+    binary language or machine language line by line.
+
+--> assembler is a translator which converts assembly language into binary
+    language or machine language.
+
+note: 
+1. high level languages like c, c++, java, python etc use either compiler
+   or interpreter and only assembly language uses assembler.
+
+2. c is a high level language and it uses compiler.
+
+errors
+------
+what is an error?
+--> a mistake in the program is called as an error.
+
+types of errors
+---------------
+1. syntax errors
+2. semantic errors
+
+--> if we do any mistake in the syntax or if we don't follow syntax properly
+    we get syntax error.
+
+--> if we do any mistake in the logic or if we don't write the logic properly
+    we get semantic or logical errors.
+
+--> syntax errors are also known as compile time errors and semantic or
+    logical errors are also known as runtime errors.
+
+----------------------------------------------------------------------------
+
+c --> procedure oriented programming language
+
+java --> object oriented programming language
+
+aspectj --> aspect oriented programming language
+
+what is procedure oriented programming (pop)?
+--> procedure oriented programming is a programming paradigm.
+
+paradigm means principles
+
+principles of pop
+-----------------
+--> in procedure oriented programming the program is divided into multiple
+    sub tasks and every sub task is written inside function or procedure.
+
+note: the advantage of function is code reusability.
+
+--> as c-language follows the principles of procedure oriented programming
+    paradigm that's why c-language is called as procedure oriented progra-
+    mming language.
+
+what is object oriented programming (oop)?
+--> object oriented programming is a programming paradigm.
+
+principles of oop
+-----------------
+1. class
+2. object
+3. data hiding
+4. abstraction
+5. encapsulation
+6. inheritance
+7. composition
+8. polymorphism
+
+--> as java follows the principles of object oriented programming paradigm
+    that's java is called as object oriented programming language.
+
+what is aspect oriented programming (aop)?
+--> aspect oriented programming is a programming paradigm.
+
+principles of aop
+-----------------
+1. aspect
+2. advice
+3. join point
+4. point cut
+5. weaving
+6. target
+7. proxy
+
+--> as aspectj follows the principles of aspect oriented programming para-
+    digm that's why aspectj is called aspect oriented programming language.
+
+programming paradigms
+---------------------
+1. procedure oriented programming (pop)
+2. object oriented programming (oop)
+3. aspect oriented programming (aop)
+
+--> programming paradigms are also known as programming methodologies.
+
+--> from one programming paradigm to another programming paradigm programm-
+    ing methodology or programming style or programming technique will change.
+
+---------------------------------------------------------------------------
+
+dennis ritchie --> computer scientist
+
+70's decade that is before 1972
+
+secure operating system --> unix
+
+programming language --> algol, pascal, cobol, fotron, bcpl, b-language
+                                        (not user-friendly)
+
+programming language --> user-friendly --> c-language --> 1972
+
+dennis ritchie --> unix operating system
+
+---------------------------------------------------------------------------
+
+keywords
+--------
+what are keywords?
+--> c-language has grammar, the grammar of c-language is represented by 
+    some words which are reserved or fixed in c-language for some purpose
+    and every word is having some meaning attach with it which is known 
+    to c-compiler such words are called as keywords.
+
+--> in c-language, 32 keywords are there.
+
+ex: int, float, double, long, char, auto, if, else, for, while, switch,
+    break, continue, case, do, default etc
+
+---------------------------------------------------------------------------
+
+spoken languages
+|- english, hindi, telugu etc
+
+english
+|- grammar
+   |- english words --> keywords
+      |- reserved or fixed
+      |- meaning
+         |- person
+
+hindi
+|- grammar
+   |- hindi words --> keywords
+      |- reserved or fixed
+      |- meaning
+         |- person
+
+programming languages --> c, c++, java, .net, python 
+
+scripting languages --> javascript, vbscript 
+
+query languages --> sql 
+
+markup languages --> html, xml 
+
+c 
+|- grammar
+   |- some words ex: if, else, for, do, while, int, char, float, break etc
+      |- reserved or fixed                (keywords)
+      |- meaning
+         |- c-compiler
+
+if, else, switch, case, default --> conditional statements
+while, do, for --> looping statements
+break, continue, return, goto --> jumping statements
+int, long, short, float, double, char, void --> datatypes
+
+javascript
+|- grammar
+   |- some words ex: var, let, for, do, while, break etc (keywords)
+      |- reserved or fixed 
+      |- meaning
+         |- interpreter
+
+sql
+|- grammar
+   |- some words ex: create, delete, drop, update, insert, truncate etc
+      |- reserved or fixed               (keywords)
+      |- meaning
+         |- database
+
+html
+|- grammar
+   |- html tags ex: <p>, <img>, <a>, <br>, <table>, <form> etc (keywords)
+      |- reserved or fixed
+      |- meaning
+         |- browser
+
+---------------------------------------------------------------------------
+
+identifiers
+-----------
+what is an identifier?
+--> any name in c-language is called as an identifier.
+
+ex: variable name, function name, array name, pointer name etc
+
+rules for writing identifier
+----------------------------
+1. a to z
+   A to Z
+   0 to 9
+   _
+
+2. an identifier cannot start with a digit
+
+3. an identifier can start with any alphabet or underscore only
+
+4. >31 characters
+
+5. keywords cannot be used as identifiers
+
+6. identifiers are case sensitive
+
+7. we cannot use predefined functions names as identifier
+
+ex:
+1. abc123   
+2. 5xyz     //invalid
+3. Num123   
+4. xyz#456  //invalid
+5. _123abc  
+6. while    //invalid
+7. printf   //invalid
+
+----------------------------------------------------------------------------
+
+number system
+-------------
+--> number system is a technique to represent the numbers in the computer
+    system.
+
+--> there are 4 number systems
+
+1. decimal number system
+2. octal number system
+3. hexadecimal number system
+4. binary number system
+
+decimal means 10
+octal means 8
+hexadecimal means 16
+binary means 2
+
+--> every number system has base and range.
+
+decimal number system
+---------------------
+base	-	10
+range	-	0 to 9
+
+ex: 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 37, 100, 158, 999, 1000, 12345 etc
+
+octal number system
+-------------------
+base	-	8
+range	-	0 to 7
+
+ex: 0, 1, 2, 3, 4, 5, 6, 7, 10, 11, 12, 13, 14, 15, 16, 17, 20, 21, 22, 23,
+    24, 25, 26, 27, 30, 31 .... 37, 40, 41 .... 47, 50, 51 .... 57, 60, 61
+    .... 67, 70, 71 .... 77, 100, 101 .... 107, 110, 111 .... 117, 120, 121
+    122 .... 127, 130, 131 .... 137, 140, 141 .... 147, 150, 151 .... 157,
+    160, 161 .... 167, 170, 171 .... 177, 200, 201 .... 207, 210, 211 ....
+    217, 220, 221 .... 227, 230, 231 .... 237, 240, 241 ..................
+    ......................................................................
+    777, 1000, 1001, 1002 .... 1007, 1010, 1011 .... 1017, 1020, 1021 ....
+
+hexadecimal number system
+-------------------------
+base	-	16
+range	-	0 to 15 (0 1 2 3 4 5 6 7 8 9 a b c d e f)
+
+ex: 10, 2a, 7d4, 9fa73, 8C7AB etc
+
+binary number system
+--------------------
+base	-	2
+range	-	0 and 1
+
+ex: 10, 100, 101, 110, 1010, 1100, 1000, 10101 etc
+
+--> in number system, we use base to represent decimal number, octal number
+    hexadecimal number and binary number.
+
+(10)     (10)    (10)     (10)
+   10       8       16       2
+
+--> in programming languages, we use prefix to represent octal number, 
+    hexadecimal number and binary number.
+
+decimal number --> no prefix
+octal number --> 0
+hexadecimal number --> 0x or 0X
+binary number --> 0b or 0B
+
+int a = 10;    //10
+int b = 010;   //8
+int c = 0x10;  //16
+int d = 0b10;  //2
+
+note: in c-language, 0b or 0B prefix is not available.
+
+---------------------------------------------------------------------------
+
+constants (literals)
+---------
+what is a constant?
+--> a fixed value which can be assigned to a variable is called as constant
+    or literal.
+
+ex: int num = 10;
+
+here 10 is a constant or literal
+
+types of constants
+------------------
+--> there are 2 types of constants
+
+1. numeric constants
+   i. integer constants
+      a. decimal constants
+      b. octal constants
+      c. hexadecimal constants
+   ii. floating constants   
+
+2. non-numeric constants
+   i. character constants
+   ii. string constants
+
+decimal constants
+-----------------
+base	-	10
+range	-	0 to 9
+prefix	-	no prefix
+
+ex:
+1. int num = 2;
+2. int num = 4;
+3. int num = 7;
+4. int num = 10;
+5. int num = 123;
+6. int num = 1000;
+
+octal constants
+---------------
+base	-	8
+range	-	0 to 7
+prefix	-	0
+
+ex:
+1. int num = 03;
+2. int num = 07;
+3. int num = 010;
+4. int num = 035;
+5. int num = 0724;
+6. int num = 038;  //c.e
+
+hexadecimal constants
+---------------------
+base	-	16
+range	-	0 to 15 (0 1 2 3 4 5 6 7 8 9 a b c d e f)
+prefix	-	0x or 0X
+
+ex:
+1. int num = 0x10;
+2. int num = 0x2a;
+3. int num = 0xfdc;
+4. int num = 0x9e2b;
+
+---------------------------------------------------------------------------
+
+memory units (memory sizes)
+------------
+1) bit
+2) byte
+3) kilo byte
+4) mega byte
+5) giga byte
+6) tera byte
+7) peta byte
+8) zeta byte
+9) exa byte
+10) yotta byte
+11) bronto byte
+12) geop byte
+
+1 bit --> 0 or 1
+1 byte --> 8 bits
+1 kilo byte --> 1024 bytes
+1 mega byte --> 1024 KB
+1 giga byte --> 1024 MB
+1 tera byte --> 1024 GB
+1 peta byte --> 1024 TB
+1 zeta byte --> 1024 PB
+1 exa byte --> 1024 ZB
+1 yotta byte --> 1024 EB
+1 bronto type --> 1024 YB
+1 geop byte --> 1024 BB
+
+--> in c-language, we have datatypes and every datatype is having some size
+    the memory unit of datatype size is byte.
+
+int, float, char, long, double
+ |     |     |      |     | 
+ 2     4     1      4     8   bytes
+
+note:
+1. in c-language, by default every integer number is int type and to repre-
+   sent integer number as long type we use l or L letter as suffix.
+
+   10 --> int type
+
+   10l or 10L --> long type
+
+2. in c-language, by default every floating number is double type and to
+   represent floating number as float type we use f or F letter as suffix.
+
+   2.5 --> double type
+
+   2.5f or 2.5F --> float type
+
+3. c is loose or weak type checking language.
+
+float a = 10;  //10.0
+
+int b = 2.5;  //2 
+
+---------------------------------------------------------------------------
+
+laptop
+|- processor -> Intel core i5 or AMD ryzen 5 -> 4 cores -> H series
+|- ram --> 8gb --> 16gb expandible --> ddr4 --> 3200mhz 
+|- storage --> 500gb ssd
+
+microprocessor or processor or cpu
+
+1. Intel (core i3, core i5, core i7, core i9 etc)
+2. AMD (ryzen 3, ryzen 5, ryzen 7, ryzen 9 etc)
+
+processor --> cores (no. of cpu's)
+
+U, P, H, HX series cpu's
+
+ddr1, ddr2, ddr3, ddr4, ddr5
+
+ram speed --> 2400 to 4400
+ 
+storage 
+1. hdd (hard disk drive)
+2. ssd (solid state drive)
+---------------------------------------------------------------------------
+
+floating constants
+------------------
+1. float a = 2.5;
+2. float a = 2.5f;
+3. double a = 2.5;
+4. float a = 10;   //10.0
+5. float a = 010;  //8.0
+6. float a = 0x10;  //16.0
+7. float a = 12e3;  //12000.0
+8. float a = 5E2;  //500.0
+
+---------------------------------------------------------------------------
+
+computer
+|- memory
+   |- 2 types
+
+1. primary memory
+   ex: ram (current working memory)
+
+2. secondary memory
+   ex: hard disk
+
+---------------------------------------------------------------------------
+
+character constants
+-------------------
+--> a single alphabet or a single digit or a single special character or a
+    single white space character which is enclosed within single quotes is
+    called as character constant.
+
+ex:
+1. char ch = 'a';
+2. char ch = '5';
+3. char ch = '$';
+4. char ch = ' ';
+5. char ch = 'ab';  //c.e
+6. char ch = 'abc';  //c.e
+7. char ch = '10';  //c.e
+8. char ch = '123';  //c.e
+9. char ch = 97;  //a
+
+string constants
+----------------
+--> a group of characters which are enclosed within double quotes is called
+    as string constant.
+
+ex: "hyderabad", "abc123&$", "ravi kumar" etc
+
+variables
+---------
+what is a variable?
+
+
+
+program  (2000 lines of code)
+-------
+int a = 10, b = 20;
+.
+.
+a, b              200 places
+.
+.
+a, b
+.
+.
+a, b
+.
+.
+a, b
+.
+.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
