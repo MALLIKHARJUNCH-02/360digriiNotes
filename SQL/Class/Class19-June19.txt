@@ -1,0 +1,356 @@
+
+
+# 1️⃣ What We Learned in SQL
+
+SQL (Structured Query Language) is used to interact with relational databases.
+
+In basic SQL we usually learn four major categories.
+
+## 1. DDL – Data Definition Language
+
+Used to create and modify database structures.
+
+Examples:
+
+CREATE TABLE students(
+	id INT,
+	name VARCHAR(50),
+	marks INT
+);
+
+ALTER TABLE students ADD age INT;
+
+DROP TABLE students;
+
+
+---
+
+## 2. DML – Data Manipulation Language
+
+Used to work with data inside tables.
+
+Examples
+
+Insert data
+
+INSERT INTO students VALUES(1,'Rahul',85);
+
+Update data
+
+UPDATE students SET marks = 90 WHERE id = 1;
+
+Delete data
+
+DELETE FROM students WHERE id = 1;
+
+
+---
+
+## 3. DQL – Data Query Language
+
+Used to retrieve data.
+
+SELECT * FROM students;
+
+---
+
+## 4. TCL – Transaction Control Language
+
+COMMIT;
+ROLLBACK;
+SAVEPOINT;
+
+
+Used to manage transactions.
+
+---
+
+# 2️⃣ Challenges in SQL
+
+When applications grow, normal SQL queries cause some problems.
+
+## 1. Repeated Queries
+
+Same query must be written many times.
+
+SELECT * FROM employees WHERE department='IT';
+
+If used in many places, it becomes repetitive.
+
+---
+
+## 2. Large Application Logic
+
+Complex operations need multiple queries.
+
+Example
+
+
+INSERT INTO orders
+UPDATE stock
+INSERT INTO payment
+
+
+Managing all queries separately becomes difficult.
+
+---
+
+## 3. Security Issues
+
+If users can run raw queries, they/Hackers may modify data incorrectly.
+
+
+
+Example
+
+DELETE FROM employees;
+
+
+---
+
+## 4. Network Overhead
+
+Every SQL query travels between:
+
+Application ↔ Database
+
+Many queries increase network traffic.
+
+---
+
+## 5. Maintenance Difficulty
+
+If query logic changes, it must be updated in many places.
+
+Example
+
+Application code may contain same query in:
+
+* frontend
+* backend
+* reports
+
+---
+
+# 3️⃣ How Stored Procedures Solve SQL Issues
+
+In MySQL, the equivalent concept to Oracle PL/SQL is called SQL/PSM.
+
+PSM = Persistent Stored Modules
+
+Stored procedures solve many of these problems.
+Stored procedures are programs stored inside the database.
+
+
+Normal SQL can only perform data operations:
+
+SELECT * FROM employees;
+UPDATE employees SET salary = 50000;
+
+But business logic often requires:
+
+Variables
+IF conditions
+Loops
+Error handling
+Reusable programs
+
+That's where SQL/PSM comes in.
+
+
+Example:
+
+sql
+CALL getEmployees();
+
+
+Instead of writing the full query again.
+
+---
+
+## Problem → Solution
+
+| Problem                | Stored Procedure Solution         |
+| ---------------------- | --------------------------------- |
+| Repeated SQL queries   | Write once, reuse                 |
+| Complex logic          | Combine multiple queries          |
+| Security risks         | Restrict direct table access      |
+| Network overhead       | Single call executes many queries |
+| Maintenance difficulty | Update procedure once             |
+
+---
+
+
+# 4️⃣ Pre-requisites for Stored Procedures
+
+Before learning stored procedures you should know basic SQL concepts.
+
+## 1. Basic SQL Queries
+
+You must know:
+
+* SELECT
+* INSERT
+* UPDATE
+* DELETE
+
+Example
+
+SELECT * FROM employees;
+
+
+---
+
+## 2. Tables and Databases
+
+Understand how to create tables.
+
+CREATE TABLE employees(
+id INT,
+name VARCHAR(50),
+salary INT
+);
+
+
+---
+
+## 3. Conditions
+
+
+WHERE
+AND
+OR
+
+
+Example
+
+sql
+SELECT * FROM employees WHERE salary > 50000;
+
+
+---
+
+## 4. Basic Programming Logic
+
+Stored procedures use programming concepts like:
+
+* variables
+* loops
+* conditions
+
+Example
+
+
+IF
+CASE
+WHILE
+
+
+---
+
+## 5. Understanding Functions and Procedures
+
+Difference between:
+
+* SQL Functions
+* Stored Procedures
+
+---
+
+# 5️⃣ Basic Stored Procedure Examples
+
+## Example 1: Hello World
+
+
+DELIMITER //
+CREATE PROCEDURE hello_world1()
+	BEGIN
+		SELECT "Hello SQL Stored Procedure";
+	END //
+DELIMITER ;
+
+
+Execute
+
+
+CALL hello_world();
+
+
+Output
+
+
+Hello SQL Stored Procedure
+
+
+---
+
+# Example 2: Show Table Data
+
+DELIMITER //
+CREATE PROCEDURE show_books()
+BEGIN
+SELECT * FROM books;
+END //
+DELIMITER ;
+
+Run
+
+
+CALL show_books();
+
+
+---
+
+# Example 3: Simple Addition
+
+
+DELIMITER //
+CREATE PROCEDURE add_numbers()
+BEGIN
+DECLARE a INT DEFAULT 10;
+DECLARE b INT DEFAULT 20;
+SELECT a+b AS Result;
+END //
+DELIMITER ;
+
+
+Run
+
+CALL add_numbers();
+
+
+Output
+
+
+30
+
+
+---
+
+# Example 4: Insert Data Using Procedure
+
+
+DELIMITER //
+CREATE PROCEDURE add_student()
+BEGIN
+INSERT INTO students VALUES(5,'Ravi',75);
+END //
+DELIMITER ;
+
+
+Run
+
+CALL add_student();
+
+=====================================================================
+What is SQL/PSM?
+=====================================================================
+
+Answer:
+SQL/PSM (Persistent Stored Modules) is the SQL standard for writing procedural programs inside the database. In MySQL, features such as Stored Procedures, Functions, Triggers, Variables, Loops, Cursors, and Exception Handling are implemented using SQL/PSM concepts.
+
+Simple Rule to Remember
+Oracle → PL/SQL
+MySQL → SQL/PSM
+
+=====================================================================

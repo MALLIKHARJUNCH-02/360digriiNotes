@@ -1,0 +1,97 @@
+Previous topics:
+++++++++++++++++
+Select command:
+============== 
+	Single Column, 
+	Multi Column, 
+	Aggregate functions, 
+	Distinct keyword,
+	Aliasing 
+	Where clause
+	Relatinal Operators	:   <,>,<=,>=,=,!=,<>
+	Logical Operators 	:   and or not
+	Other Operators 	: 	IN and NOT IN,Between and Not Between,IS NULL and IS NOT NULL ,Like and Not Like
+	Order by clause
+	Groub by clause
+	Having clause
+	Views
+	Set Operators
+	Joins
+	
+************************************************************************************************
+							Views
+************************************************************************************************	
+Views:
+======
+syntax:
+
+	CREATE	VIEW <viewname>  AS SELECT Query;
+
+Example1:Create a view which will save all employees user id and passwords
+
+	CREATE	VIEW emp1 AS SELECT userid,pswd from employee;
+
+Want to see rows inside view:
+	select * from emp1;
+
+Example2:Create a view which will save all female employees user id,city
+
+	CREATE	VIEW emp2 AS select userid,city from employee WHERE gender='female';
+
+Want to see rows inside view:
+	select * from emp2;
+
+Drop a view:
+
+	drop view <view_name>;
+Ex:
+	drop view emp2;
+************************************************************************************************
+							Set Operators
+************************************************************************************************
+Set operators combine the results of two table queries into a single result. 
+Queries containing set operators are called compound queries. 
+They are fully described, including examples and restrictions on these operators, in 
+
+	UNION [ALL]
+	INTERSECT
+	MINUS 
+	
+	
+There are certain rules which must be followed to perform operations using SET operators in SQL. 
+Rules are as follows:
+
+   Rule1: The number of columns and order of columns must be the same.
+   Rule2: Data types must be compatible.
+
+	
+UNION
+	
+All distinct rows selected by either query
+
+UNION ALL
+	
+All rows selected by either query, including all duplicates
+
+INTERSECT
+	
+All distinct rows selected by both queries
+
+MINUS
+	
+All distinct rows selected by the first query but not the second query
+
+
+Syntax:
+
+SELECT column_name
+FROM table_name_1
+SET OPERATOR
+SELECT column_name
+FROM table_name_2
+SET OPERATOR
+SELECT column_name
+FROM table_name_3
+.
+.
+.

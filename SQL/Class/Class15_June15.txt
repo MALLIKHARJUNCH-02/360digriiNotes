@@ -1,0 +1,140 @@
+# MySQL Index – Short Notes
+
+### What is an Index?
+
+An index is a special data structure that helps MySQL find rows faster without scanning the entire table.
+It is one of the performance tuning mech for the SELECT QUERY.
+
+Example:
+
+
+SELECT * FROM employees
+WHERE department = 'IT';
+
+
+If `department` is indexed, MySQL can quickly locate matching rows.
+
+---
+
+### Without Index
+
+* Performs Full Table Scan.
+* Checks every row in the table.
+* Slower for large tables.
+* `EXPLAIN` shows:
+
+  text
+  type = ALL
+  key = NULL
+  
+
+---
+
+### With Index
+
+* MySQL directly accesses matching rows.
+* Reduces rows scanned.
+* Improves SELECT query performance.
+* `EXPLAIN` shows:
+
+  text
+  key = idx_department
+  type = ref/range
+  
+
+---
+
+### Create Index
+
+
+CREATE INDEX idx_department
+ON employees(department);
+
+
+---
+
+### View Indexes
+
+
+SHOW INDEX FROM employees;
+
+
+---
+
+### Drop Index
+
+
+DROP INDEX idx_department
+ON employees;
+
+
+---
+
+### Check Query Performance
+
+
+EXPLAIN
+SELECT * FROM employees
+WHERE department = 'IT';
+
+
+For actual execution details:
+
+
+EXPLAIN ANALYZE
+SELECT * FROM employees
+WHERE department = 'IT';
+
+
+---
+
+### Types of Indexes
+
+1. Primary Key Index
+
+   
+   PRIMARY KEY(id)
+   
+
+2. Unique Index
+
+   
+   CREATE UNIQUE INDEX idx_email
+   ON users(email);
+   
+
+3. Single Column Index
+
+   
+   CREATE INDEX idx_name
+   ON employees(name);
+   
+
+4. Composite Index
+
+   
+   CREATE INDEX idx_dept_salary
+   ON employees(department, salary);
+   
+
+---
+
+### Advantages
+
+✅ Faster data retrieval (SELECT)
+✅ Faster filtering, sorting, and joins
+✅ Reduces query execution time
+
+---
+
+### Disadvantages
+
+❌ Uses extra storage space
+❌ Slows INSERT, UPDATE, DELETE operations
+❌ Too many indexes can hurt performance
+
+---
+
+### Interview One-Liner
+
+"An index in MySQL is a data structure (typically B-Tree) that improves query performance by reducing the number of rows scanned to find required data."

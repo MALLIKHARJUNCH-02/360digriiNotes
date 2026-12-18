@@ -1,0 +1,60 @@
+Name 			: Chanti
+Education		: M.Tech(CSE)
+Exp in IT 		: 10+
+Exp in Training 	: 10+
+Current Role 		: BackEnd Lead 
+Project			: USAA LiFeCo
+Domain			: Java,SpringBoot and MicroServices
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+1.Who is Full Stack Developer ?
+2.Who is Java/Python Full Stack Developer ?
+
+==================================================================
+Full Stack Developer = Front End Tech + Back End  Tech + DevOps 
+==================================================================
+
+
+What Front End Tech will do ?
+	Used to develop UI
+
+	Tech Stack =>  Core : Html,Css,Js    Adv  : Bootstrap , React /Angular
+
+What Back End  Tech will do ?
+
+	Used to develop server side logics
+
+	Tech Stack => 
+		1.Query Language		: SQL + NOSQL
+		2.Programming Language 		: Java (Core + Adv) + Frameworks like Hibernate, Spring, Spring Boot
+
+DevOps
+	
+							 
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,86 @@
+Previous topics:
+++++++++++++++++
+Select command:
+============== 
+	Single Column, 
+	Multi Column, 
+	Aggregate functions, 
+	Distinct keyword,
+	Aliasing 
+	Where clause
+	Relatinal Operators	:   <,>,<=,>=,=,!=,<>
+	Logical Operators 	:   and or not
+	Other Operators 	: 	IN and NOT IN,Between and Not Between,IS NULL and IS NOT NULL ,Like and Not Like
+	Order by clause
+	Groub by clause
+	Having clause
+	Views
+	Set Operators
+	Joins
+	
+************************************************************************************************
+								JOINS
+************************************************************************************************
+Joins are used to combine one or more table data.
+To participate in join, the tables must have at least one common column name.
+
+Types of joins:
+--------------
+1.Cross Join
+2.Inner Join 
+3.Outer Join
+	3.1 Left Outer Join
+	3.2 Right Outer Join
+	3.3 Full Outer Join
+4.Equi Join
+5.Non-Equi Join
+6.Self Join
+==================================================
+syntax for all joins:
+
+	select * from table1Name  JOIN TYPE   table2Name
+	[on table1Name.columnName = table2Name.columnName]; 
+	
+1.Cross Join:
+=============
+	In cross join, each row in table1 associated with each row in table2.
+	Here we need not specify the condition.
+	
+Query:
+	select * from students_data x CROSS JOIN students_add y;
+	
+2.Inner Join:
+=============
+	In inner-join, we have to specify the condition & only matched rows are considered
+Query:
+	select * from students_data x INNER JOIN students_add y ON x.sid = y.sid;
+
+3.Outer Join:
+	In outer-join, we have to specify the condition & matched,unmatched rows are considered
+	
+	3.1 Left outer-join
+		The LEFT OUTER JOIN keyword returns all records from the left table (table1), and the matching records from the right table (table2). The result is null records from the right side, if there is no match.
+	Query:
+		select * from students_data x LEFT OUTER JOIN students_add y ON x.sid = y.sid;  
+			
+	3.2 Right outer-join
+		The RIGHT OUTER JOIN keyword returns all records from the left table (table1), and the matching records from the right table (table2). The result is null records from the left side, if there is no match.
+	Query:
+		select * from students_data x Right OUTER JOIN students_add y ON x.sid = y.sid;  
+		
+	3.3 Full Outer Join
+			Left outer-join union Right outer-join
+		
+	Query:
+		select * from students_data x LEFT OUTER JOIN students_add y ON x.sid = y.sid
+		UNION  
+		select * from students_data x Right OUTER JOIN students_add y ON x.sid = y.sid;
+		
+4.Equi Join:
+	In join condition, if we specify = operator then it is called as Equi Join
+	
+5.Non-Equi Join:	
+	In join condition, if we specify except = operator(<,>,<=,>=,!=) then it is called as Non-Equi Join
+
+6.Self Join
+	If a join is performed on single table then it called as Self join

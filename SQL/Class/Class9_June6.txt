@@ -1,0 +1,87 @@
+
+
+========================================================================================
+Select Command:
+===============
+It is a DQL command used to retrieve / fetch row/rows from table.
+
+syntax:
+
+	select column1name,column2name,...... from <tablename>  [where condition] [group by column] [having condition] [order by column];
+	
+
+
+
+
+SELECT:
+=======
+
+SELECT	column1,colum2,....
+FROM	tablename;
+
+R1: Show all employees Salaries
+
+SELECT salary
+FROM employees;
+
+R2: Show all employees ID and Cities
+
+SELECT id,city
+FROM employees;
+
+R3: Show all employees details
+
+SELECT *
+FROM employees;
+
+1)Aliasing(Column/Table):
+===========
+R4: Show all employees ID and their dept as branch
+
+SELECT id,dept AS branch 
+FROM employees;
+
+R5: Show all employees ID and their city as location
+
+SELECT emp.id,emp.city AS location 
+FROM employees emp;
+
+
+2)DISTINCT Operator:
+====================
+
+R6: Show all unique departments in employees table
+
+SELECT DISTINCT dept FROM employees;
+
+R7: Show all unique cities in employees table
+
+SELECT DISTINCT city FROM employees;
+
+3)AGGRIGATE Functions:
+=======================
+MIN( COLUMN_NAME )
+MAX( COLUMN_NAME )
+COUNT( COLUMN_NAME )
+SUM( COLUMN_NAME )
+AVG( COLUMN_NAME )
+
+
+SELECT MIN(  salary  ) FROM employees;
+SELECT MAX(  salary  ) FROM employees;
+SELECT COUNT(  salary  ) FROM employees;
+SELECT SUM(  salary  ) FROM employees;
+SELECT AVG(  salary  ) FROM employees;
+
+
+CLAUSE1 - WHERE:
+---------------- 
+Used to filter the rows based on condition.
+To prepare condition below operators are should aware.
+
+1.Relational Operators ( <,>,<=,>= , != , <> , =)
+2.Logical Operators    ( and, or , not)
+3.Special Operators    (in,not in,is null,is not null,between, 
+			not between,like, not like)
+
+

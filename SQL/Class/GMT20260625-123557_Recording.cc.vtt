@@ -1,0 +1,2693 @@
+WEBVTT
+
+00:00:03.000 --> 00:00:11.000
+Hey guys, uh, greeting all. I have shared my screen, can one confirm you can see my screen right?
+
+00:00:11.000 --> 00:00:18.000
+Yeah, thanks, thanks for confirming. So, last session, I was explaining about triggers.
+
+00:00:18.000 --> 00:00:22.000
+Right? I think the whole session, I was discussing about triggers.
+
+00:00:22.000 --> 00:00:28.000
+And at the end, I think I have given about rank functions. So, yeah, that…
+
+00:00:28.000 --> 00:00:32.000
+There are 3 rank functions which I explained yesterday.
+
+00:00:32.000 --> 00:00:37.000
+Uh, one is a row number, and the second is a rank, and third one is, you know, a dense rank.
+
+00:00:37.000 --> 00:00:43.000
+These are the three things that you need to remember. So, here, the first of all, what the row number will do?
+
+00:00:43.000 --> 00:00:46.000
+It gives a unique running number.
+
+00:00:46.000 --> 00:00:49.000
+unique running number to each row.
+
+00:00:49.000 --> 00:00:56.000
+Okay? Unique running number to each row. Uh, but here, even if the values are equal,
+
+00:00:56.000 --> 00:00:59.000
+It does not give the same number. So, these are challenges with the row number.
+
+00:00:59.000 --> 00:01:05.000
+Okay? So, I hope you guys are able to recall yesterday. So, this is a table, if you see.
+
+00:01:05.000 --> 00:01:07.000
+Bauna and Chirag?
+
+00:01:07.000 --> 00:01:09.000
+have the same marks.
+
+00:01:09.000 --> 00:01:15.000
+Correct. Okay, but what the row number will do, it will give the unique running numbers.
+
+00:01:15.000 --> 00:01:19.000
+Even if the values are equal, it does not give the same number.
+
+00:01:19.000 --> 00:01:24.000
+Right? And then to resolve this issue, yeah, we'll have one more function called rank.
+
+00:01:24.000 --> 00:01:29.000
+So, what it will do, it will assign a same rank to equal numbers.
+
+00:01:29.000 --> 00:01:31.000
+See? Bhawna and Chidak.
+
+00:01:31.000 --> 00:01:33.000
+Both are getting the same rank.
+
+00:01:33.000 --> 00:01:37.000
+But the next rank is skipped here. So you can see 1, 2, 2, 4.
+
+00:01:37.000 --> 00:01:43.000
+Okay. Yeah, so if you want to achieve in a proper way the ranking, yeah, we'll be going for, you know, a dense rank.
+
+00:01:43.000 --> 00:01:47.000
+So here, the tension, what it'll do, assign the same rank to equal values.
+
+00:01:47.000 --> 00:01:50.000
+Right? And then…
+
+00:01:50.000 --> 00:01:52.000
+But no rank is skipped here, see?
+
+00:01:52.000 --> 00:01:54.000
+The rank was not skipping here.
+
+00:01:54.000 --> 00:01:58.000
+These are the three rank functions you should be able to recall.
+
+00:01:58.000 --> 00:02:04.000
+Uh, guys, you are clear on the rank functions. Any questions here?
+
+00:02:04.000 --> 00:02:08.000
+Guys, any questions on rank functions?
+
+00:02:08.000 --> 00:02:12.000
+If no, can I get a thumbs up?
+
+00:02:12.000 --> 00:02:16.000
+Okay, so if no questions, can I get a thumbs up?
+
+00:02:16.000 --> 00:02:21.000
+Okay. Now, what is trigger, guys? What do you understood?
+
+00:02:21.000 --> 00:02:23.000
+about the triggers in the last session.
+
+00:02:23.000 --> 00:02:29.000
+how it is different from your procedures and functions?
+
+00:02:29.000 --> 00:02:33.000
+Can one, please? Unmute and just answer it?
+
+00:02:33.000 --> 00:02:35.000
+How a trigger is different?
+
+00:02:35.000 --> 00:02:43.000
+from a procedure and function.
+
+00:02:43.000 --> 00:02:50.000
+Because the same as the procedures, but because doesn't need to… we don't need to call the triggers explicitly. They will, like, see it automatically
+
+00:02:50.000 --> 00:02:57.000
+Huh, they will execute automatically when… when they execute it automatically.
+
+00:02:57.000 --> 00:02:58.000
+When a particular event occurs
+
+00:02:58.000 --> 00:03:04.000
+event is occurred, right? So, how many events we have at?
+
+00:03:04.000 --> 00:03:05.000
+Next.
+
+00:03:05.000 --> 00:03:06.000
+Sir, insert update, delete, sir.
+
+00:03:06.000 --> 00:03:07.000
+Correct. Again, this tree, no?
+
+00:03:07.000 --> 00:03:13.000
+Yeah, insert updated LTR, right? But again, these three also, there are some particular cases are there.
+
+00:03:13.000 --> 00:03:17.000
+For each event, there are two cases. For each event, there are two cases. What are them?
+
+00:03:17.000 --> 00:03:18.000
+Before or after. Before or after
+
+00:03:18.000 --> 00:03:21.000
+Uh, correct, correct, absolutely correct.
+
+00:03:21.000 --> 00:03:23.000
+So, before-after insert?
+
+00:03:23.000 --> 00:03:27.000
+Before, after, delete, before, after, update. If you want to run some logic,
+
+00:03:27.000 --> 00:03:31.000
+Then, you have to depend on the triggers.
+
+00:03:31.000 --> 00:03:39.000
+Okay, so I think, yeah, we did some kind of a real-time use case also, kind of auditing logs.
+
+00:03:39.000 --> 00:03:42.000
+Okay, auditing, auditing logs also we discussed, okay?
+
+00:03:42.000 --> 00:03:47.000
+So, this is about a rank functions and triggers, uh, sorry, the rank functions and about the triggers.
+
+00:03:47.000 --> 00:03:52.000
+Yeah, I'll be sharing this PDF also. This PDF I have not shared is today.
+
+00:03:52.000 --> 00:03:54.000
+Okay, I'll share it to you today.
+
+00:03:54.000 --> 00:03:57.000
+And today, also, some interesting topics will be there in SQL.
+
+00:03:57.000 --> 00:04:00.000
+One is a ER diagram I'll be taking today.
+
+00:04:00.000 --> 00:04:05.000
+Okay? Uh, the first topic I'll be taking, uh, uh, a ER diagram.
+
+00:04:05.000 --> 00:04:07.000
+ER diagram.
+
+00:04:07.000 --> 00:04:14.000
+And, uh, then I'll be taking, you know, uh… the DVMS keys.
+
+00:04:14.000 --> 00:04:16.000
+Keys in DBMS.
+
+00:04:16.000 --> 00:04:18.000
+DBMS.
+
+00:04:18.000 --> 00:04:24.000
+Also, okay, these are the two topics I'll be taking. So, first, I'll go with what is ER diagram.
+
+00:04:24.000 --> 00:04:27.000
+So, ES Transfer, uh, entity…
+
+00:04:27.000 --> 00:04:31.000
+Entity, uh, relationship diagram.
+
+00:04:31.000 --> 00:04:34.000
+Okay? Anti-relationship diagram.
+
+00:04:34.000 --> 00:04:39.000
+And if you ask me what is the second topic, uh, yeah, actually, if you ask me the, here, the relationships…
+
+00:04:39.000 --> 00:04:41.000
+Okay, here's the relationship.
+
+00:04:41.000 --> 00:04:45.000
+Generally, we do have a one-to-one relationship.
+
+00:04:45.000 --> 00:04:49.000
+1 to 1, and then you have a one too many.
+
+00:04:49.000 --> 00:04:54.000
+And then we have a many-to, many to, uh, many.
+
+00:04:54.000 --> 00:04:59.000
+Okay, this one too many, yeah, you can consider as, you know, a many-to-one also.
+
+00:04:59.000 --> 00:05:08.000
+Many to 1 also. So, these are, you know, entity relationship diagram. I'll be showing you today what is the entity diagram and what type of relations they have it.
+
+00:05:08.000 --> 00:05:15.000
+And if you ask me, Keith, you already learned two keys. One is a primary key, you learn it already.
+
+00:05:15.000 --> 00:05:22.000
+Correct? And, uh, one more key also, you learn it, uh, that is, uh, yeah, a foreign key also, you learn it.
+
+00:05:22.000 --> 00:05:27.000
+But other than these two guys, these are programmatically, we can create, correct?
+
+00:05:27.000 --> 00:05:29.000
+Programmatically, we can create, right?
+
+00:05:29.000 --> 00:05:35.000
+But other than this one, we do have some keys, you know, uh, one is a super key.
+
+00:05:35.000 --> 00:05:41.000
+Super, super key, and then we do have a, uh, alternate key.
+
+00:05:41.000 --> 00:05:43.000
+Alternate, alternate key?
+
+00:05:43.000 --> 00:05:48.000
+And then we have a composite key.
+
+00:05:48.000 --> 00:05:49.000
+Composite, composite key?
+
+00:05:49.000 --> 00:05:52.000
+Uh… one more is that?
+
+00:05:52.000 --> 00:05:55.000
+Uh, super alternate…
+
+00:05:55.000 --> 00:05:58.000
+compos… yeah, yeah, thanks, buddy. Yeah.
+
+00:05:58.000 --> 00:06:03.000
+It's a candidate key. So, I'll be discussing this, all the keys. 6 keys you should know it.
+
+00:06:03.000 --> 00:06:06.000
+And programmatically, we cannot create this 4 case.
+
+00:06:06.000 --> 00:06:10.000
+Okay, we cannot create it. Programmatically, we can create only the two case, but…
+
+00:06:10.000 --> 00:06:15.000
+Critical perspective, you should learn all the keys also, okay?
+
+00:06:15.000 --> 00:06:19.000
+So, yeah, first of all, I'll go with what is ER diagram.
+
+00:06:19.000 --> 00:06:23.000
+Okay, then I'll go, you know, a keys in DBMS. So this, uh…
+
+00:06:23.000 --> 00:06:26.000
+Uh, topics to you. If, uh, time permit for me…
+
+00:06:26.000 --> 00:06:30.000
+I'll go with, you know, the introduction of…
+
+00:06:30.000 --> 00:06:32.000
+Introduction of NFs.
+
+00:06:32.000 --> 00:06:35.000
+Uh, NF transfer, uh, normal forms.
+
+00:06:35.000 --> 00:06:37.000
+normal, normal forms.
+
+00:06:37.000 --> 00:06:46.000
+Yeah, so this is the third topic. If time permit, I'll go with, but let's focus on the first topics to you today, ER diagram and, uh…
+
+00:06:46.000 --> 00:06:50.000
+Under DBMS certificate. First, we'll go with, you know, what is ER diagram and all.
+
+00:06:50.000 --> 00:06:53.000
+So, for that, I need a small paint.
+
+00:06:53.000 --> 00:06:55.000
+So…
+
+00:06:55.000 --> 00:07:10.000
+I'll be taking this as class 23.
+
+00:07:10.000 --> 00:07:37.000
+Okay, let me erase everything.
+
+00:07:37.000 --> 00:07:45.000
+Okay.
+
+00:07:45.000 --> 00:07:48.000
+Guys, what the desk command will do here?
+
+00:07:48.000 --> 00:07:58.000
+Can anyone unmit and answer me? What the disk command will do?
+
+00:07:58.000 --> 00:08:08.000
+Hey, I'm asking this question, everyone, what this command will do.
+
+00:08:08.000 --> 00:08:13.000
+And it describes the books table, like, which keys are we using?
+
+00:08:13.000 --> 00:08:16.000
+Yeah, yeah. So, simply, you can say, yeah, right.
+
+00:08:16.000 --> 00:08:24.000
+description of any table, a description means it will give you the metadata from a table. Metadata. Metadata means column information.
+
+00:08:24.000 --> 00:08:30.000
+Okay, metadata means column information. So, you can see, yeah, these are the column information.
+
+00:08:30.000 --> 00:08:35.000
+So, so far, what you learned? Books is an table, you learn it, right?
+
+00:08:35.000 --> 00:08:54.000
+Uh… one second…
+
+00:08:54.000 --> 00:08:56.000
+Okay.
+
+00:08:56.000 --> 00:09:02.000
+So, so far, what you learned, guys? Books is a table… is a terminology that you learn it, right?
+
+00:09:02.000 --> 00:09:11.000
+Books is a table. And this ISBN, uh, the name and price, uh, you are considering as, you know, so far, columns of NA table, correct?
+
+00:09:11.000 --> 00:09:15.000
+Columns, columns of any table, let me write it.
+
+00:09:15.000 --> 00:09:18.000
+So, this is something, you know, columns.
+
+00:09:18.000 --> 00:09:22.000
+These three are, you know, you are considering, you know, a column,
+
+00:09:22.000 --> 00:09:26.000
+columns. And, uh, yeah, ISBN… sorry.
+
+00:09:26.000 --> 00:09:32.000
+Yeah, ISV and you're declaring as a primary key. So, this is what we learned so far.
+
+00:09:32.000 --> 00:09:34.000
+But those who from CSA background,
+
+00:09:34.000 --> 00:09:44.000
+Okay, those who from CAC and IT background, people, you already did kind of this ER diagram in your, at least in your final year at the project documentation.
+
+00:09:44.000 --> 00:09:48.000
+But I'll quickly recap you what is it, okay, what is, what is it?
+
+00:09:48.000 --> 00:09:52.000
+So, books is a table, and you learn it so far, right? But…
+
+00:09:52.000 --> 00:09:59.000
+In a project terminology, we use it as a terminology called something, you know, entity. Okay, we should not call it as a table.
+
+00:09:59.000 --> 00:10:03.000
+We should call it as an entity, guys. So, here…
+
+00:10:03.000 --> 00:10:06.000
+A books is an entity.
+
+00:10:06.000 --> 00:10:09.000
+Okay, your book is an entity. This is the first thing you should notice.
+
+00:10:09.000 --> 00:10:13.000
+So, book, we have to call as an entity. Entity Nathamoto Table.
+
+00:10:13.000 --> 00:10:19.000
+I'll repeat, a table name is nothing but an entity name. Table name is nothing but an entity name.
+
+00:10:19.000 --> 00:10:23.000
+Now, we have an ISBN name and price, right?
+
+00:10:23.000 --> 00:10:26.000
+We have a SBN name and price, right? Let me write those as well.
+
+00:10:26.000 --> 00:10:29.000
+One is, uh, ISBN.
+
+00:10:29.000 --> 00:10:32.000
+Okay? And the next one is a name.
+
+00:10:32.000 --> 00:10:34.000
+And the next one is, you know, a price.
+
+00:10:34.000 --> 00:10:38.000
+Correct? Price. And you're considering these are, you know, columns.
+
+00:10:38.000 --> 00:10:42.000
+Correct? But… but in DBMS terminology,
+
+00:10:42.000 --> 00:10:50.000
+They are not called as, uh, columns, guys, and DBMS terminology. They should not call it as in a table. I mean, the columns.
+
+00:10:50.000 --> 00:10:52.000
+We should have even a technical term for this.
+
+00:10:52.000 --> 00:10:59.000
+Okay, we should have a one technical term. Uh, the technical term is, uh, attributes, guys.
+
+00:10:59.000 --> 00:11:06.000
+The technical term is, you know, attributes. So, this is… we have to call it as a, uh, attribute one.
+
+00:11:06.000 --> 00:11:09.000
+Yeah, we should say, uh, attribute 1, this is?
+
+00:11:09.000 --> 00:11:12.000
+Yeah, attribute one.
+
+00:11:12.000 --> 00:11:14.000
+Yeah. Uh, attributone.
+
+00:11:14.000 --> 00:11:18.000
+And this is an attribute to…
+
+00:11:18.000 --> 00:11:19.000
+And this is a attributory.
+
+00:11:19.000 --> 00:11:24.000
+And, uh, I forgot to give you one more representation here.
+
+00:11:24.000 --> 00:11:28.000
+Always, your entity should represent in square box.
+
+00:11:28.000 --> 00:11:35.000
+Always, your entities should be represented in a square box. It's a mandatory.
+
+00:11:35.000 --> 00:11:40.000
+And you're all… attributes should be declared in a, uh, in an ellipse symbol, guys.
+
+00:11:40.000 --> 00:11:44.000
+An ellipse symbol. Ellipse means the oval, oval symbol.
+
+00:11:44.000 --> 00:11:48.000
+And if… in that attribute, if anything is a primary key,
+
+00:11:48.000 --> 00:11:53.000
+should declare it with an underscore, guys.
+
+00:11:53.000 --> 00:12:01.000
+You should declare itane underscore. That's… that's, you know, identification. The underscore always tells that, you know, it's an identification that it's a primary key.
+
+00:12:01.000 --> 00:12:08.000
+So, guys, so far, uh, we practice the left side, uh, table and columns concept,
+
+00:12:08.000 --> 00:12:13.000
+table and column concept, but in DBMS terminology, a table is called as an entity.
+
+00:12:13.000 --> 00:12:16.000
+And the columns called as, you know, attributes,
+
+00:12:16.000 --> 00:12:19.000
+All this entities should be represented in rectangular box.
+
+00:12:19.000 --> 00:12:22.000
+And the attribute should be represented in an oval shape.
+
+00:12:22.000 --> 00:12:26.000
+And if any attribute is a primary key, that should be declared with underscore. This is…
+
+00:12:26.000 --> 00:12:31.000
+This is an entity diagram, guys.
+
+00:12:31.000 --> 00:12:35.000
+This will be how to call it as entity, entity diagram.
+
+00:12:35.000 --> 00:12:37.000
+It's not an entity relationship diagram.
+
+00:12:37.000 --> 00:12:39.000
+It's just, you know, an entity diagram.
+
+00:12:39.000 --> 00:12:47.000
+Uh… I hope this is clearly clear, everyone. Can I get a quick thumbs up from everyone? What is entity diagram?
+
+00:12:47.000 --> 00:12:53.000
+I'll tell you what is the real-time purpose of this also, after completion of ER diagram, okay?
+
+00:12:53.000 --> 00:12:56.000
+It's fine. You remember…
+
+00:12:56.000 --> 00:13:00.000
+I think in the day one, uh…
+
+00:13:00.000 --> 00:13:04.000
+One second. And day one, we discuss two tables.
+
+00:13:04.000 --> 00:13:09.000
+Uh, I do recall, one is a courses table,
+
+00:13:09.000 --> 00:13:13.000
+Courses table, and one is a train is table, guys.
+
+00:13:13.000 --> 00:13:18.000
+Okay, let's check it. Desk space, courses…
+
+00:13:18.000 --> 00:13:20.000
+Okay, we have a course ID, course name, and course fee.
+
+00:13:20.000 --> 00:13:25.000
+Next, we have a one more table call, uh, trainees.
+
+00:13:25.000 --> 00:13:28.000
+trainers. Yeah, guys, here, if you see…
+
+00:13:28.000 --> 00:13:32.000
+Uh, trainees has a one column called CourseID.
+
+00:13:32.000 --> 00:13:37.000
+And a course ID is a foreign key in training table.
+
+00:13:37.000 --> 00:13:43.000
+Uh, because this core site is coming from course table ID field.
+
+00:13:43.000 --> 00:13:46.000
+Okay, I… everyone able to recall, right, this?
+
+00:13:46.000 --> 00:13:48.000
+Hey guys, everyone able to recall, right?
+
+00:13:48.000 --> 00:13:53.000
+This… for an example.
+
+00:13:53.000 --> 00:13:55.000
+For energy means both tables has a relationship, correct?
+
+00:13:55.000 --> 00:14:00.000
+Cash, foreign key means both, both table has, you know, a relationship, correct?
+
+00:14:00.000 --> 00:14:04.000
+Okay, so yeah, on that basis, I'll show you…
+
+00:14:04.000 --> 00:14:06.000
+One more diagram to you quickly.
+
+00:14:06.000 --> 00:14:10.000
+So far, we learned what is entity diagram, right?
+
+00:14:10.000 --> 00:14:15.000
+We learned so far, entity diagram, but now it's time to learn entity relationship diagram.
+
+00:14:15.000 --> 00:14:18.000
+Now, we have two entities.
+
+00:14:18.000 --> 00:14:20.000
+Courses is one entity?
+
+00:14:20.000 --> 00:14:23.000
+Correct. Trainees is one more entity.
+
+00:14:23.000 --> 00:14:28.000
+Right? Courses in a… courses is in a one entity, and training is in a one more entity.
+
+00:14:28.000 --> 00:14:34.000
+Okay? So, I'm clearly mentioning that. This is, uh, entity 1.
+
+00:14:34.000 --> 00:14:38.000
+Entity 1, entity, entity 1, this is…
+
+00:14:38.000 --> 00:14:42.000
+And this is the entity 2.
+
+00:14:42.000 --> 00:14:44.000
+Okay. Now, columns are called as what?
+
+00:14:44.000 --> 00:14:47.000
+Nice columns are called as what?
+
+00:14:47.000 --> 00:14:50.000
+Attributes
+
+00:14:50.000 --> 00:14:56.000
+attributes, correct? And what if I declare with an underscore?
+
+00:14:56.000 --> 00:15:00.000
+Correct. So, it's a primary key. So, courses entity has 3 attributes.
+
+00:15:00.000 --> 00:15:03.000
+ID, name,
+
+00:15:03.000 --> 00:15:05.000
+Name, name, and the feed.
+
+00:15:05.000 --> 00:15:08.000
+Three things. Three things, right?
+
+00:15:08.000 --> 00:15:13.000
+Similarly, a train is… a train is, if you see it,
+
+00:15:13.000 --> 00:15:14.000
+2020s, if you see it.
+
+00:15:14.000 --> 00:15:18.000
+We have a training, uh, name,
+
+00:15:18.000 --> 00:15:20.000
+Right? We have a trainee name.
+
+00:15:20.000 --> 00:15:25.000
+And then, followed by, we have a, uh, passport.
+
+00:15:25.000 --> 00:15:29.000
+Passport, and we do have a rule number.
+
+00:15:29.000 --> 00:15:32.000
+Uh, I believe the rule number is a primary key.
+
+00:15:32.000 --> 00:15:37.000
+Okay, primary care, I remember, and then you have a phone…
+
+00:15:37.000 --> 00:15:40.000
+Followed where you have a country,
+
+00:15:40.000 --> 00:15:44.000
+Alright? And followed away, you have a percentage…
+
+00:15:44.000 --> 00:15:50.000
+And followed where you have a course ID. Yeah, it could be anything, so I'll be writing here…
+
+00:15:50.000 --> 00:16:02.000
+a course ID, one second.
+
+00:16:02.000 --> 00:16:08.000
+Course ID.
+
+00:16:08.000 --> 00:16:13.000
+Yeah, here we have a course ID. So, let's go with the representation first.
+
+00:16:13.000 --> 00:16:16.000
+should be in a rectangular box?
+
+00:16:16.000 --> 00:16:19.000
+Mandatory, and should be in a wall shape?
+
+00:16:19.000 --> 00:16:22.000
+Like this, it's also a mandatory?
+
+00:16:22.000 --> 00:16:24.000
+Okay, all or all are, you know, the mandatory?
+
+00:16:24.000 --> 00:16:28.000
+All your attributes should be declared in an, uh…
+
+00:16:28.000 --> 00:16:35.000
+Oval shape, and if any attribute… if it is declared with underscore, then that's a primary key.
+
+00:16:35.000 --> 00:16:37.000
+And the last one is, there should be a link.
+
+00:16:37.000 --> 00:16:41.000
+Between your attributes and entity like this, there should be a link.
+
+00:16:41.000 --> 00:16:44.000
+We should not leave, uh, like, you know, our fun.
+
+00:16:44.000 --> 00:16:49.000
+Arphan, we should, uh, given a link like this case.
+
+00:16:49.000 --> 00:16:51.000
+Now, we have A2 entities.
+
+00:16:51.000 --> 00:16:53.000
+Correct? We do have two entities.
+
+00:16:53.000 --> 00:16:57.000
+And these two entities has a relationship, guys, now.
+
+00:16:57.000 --> 00:17:01.000
+These two entities has… I mean, they are in relationship, right?
+
+00:17:01.000 --> 00:17:03.000
+There, you know, relationships.
+
+00:17:03.000 --> 00:17:06.000
+So, if you ask me what type of volition it is,
+
+00:17:06.000 --> 00:17:09.000
+Yeah. One course…
+
+00:17:09.000 --> 00:17:11.000
+One course can have…
+
+00:17:11.000 --> 00:17:14.000
+Many trainees or not.
+
+00:17:14.000 --> 00:17:16.000
+Hey guys, one course…
+
+00:17:16.000 --> 00:17:18.000
+Let's say Java course is there.
+
+00:17:18.000 --> 00:17:20.000
+For Java course,
+
+00:17:20.000 --> 00:17:24.000
+Many trainees will be there, correct? Trainees in Natima students, man.
+
+00:17:24.000 --> 00:17:27.000
+So, in that case, we can consider, you know, this is a one…
+
+00:17:27.000 --> 00:17:30.000
+too many relationship.
+
+00:17:30.000 --> 00:17:33.000
+One-to-many relationship, yeah, we generally use the word IN letter.
+
+00:17:33.000 --> 00:17:38.000
+Okay, but it's, you know, n number of… n number of… nothing but many.
+
+00:17:38.000 --> 00:17:40.000
+And here, if you see, guys, course edits…
+
+00:17:40.000 --> 00:17:42.000
+Core side, I mean, uh, trainees?
+
+00:17:42.000 --> 00:17:44.000
+Uh, register.
+
+00:17:44.000 --> 00:17:47.000
+Register for a course.
+
+00:17:47.000 --> 00:17:50.000
+Trainees register for a course, guys. So, this is the…
+
+00:17:50.000 --> 00:17:57.000
+Relationship. Uh, let me, yeah, write one more word. This is… we have to call this something, you know, a relationship.
+
+00:17:57.000 --> 00:18:02.000
+relationship, okay? Now, entity 1 is courses, entity 2, 2 is trainees.
+
+00:18:02.000 --> 00:18:07.000
+And the relationship between the trainees and, uh, courses is, trainees…
+
+00:18:07.000 --> 00:18:09.000
+Registered for a course.
+
+00:18:09.000 --> 00:18:13.000
+Trainees register a course, and one course,
+
+00:18:13.000 --> 00:18:16.000
+can have n number of trainers.
+
+00:18:16.000 --> 00:18:20.000
+So this is a 1-to-end relationship between a entity use case.
+
+00:18:20.000 --> 00:18:23.000
+I hope everyone clear what is entity diagram.
+
+00:18:23.000 --> 00:18:33.000
+And notice entity relationship tracker. This is entity relationship diagram, guys. Earlier on, one entity, but here, I took two entities, and I given, you know, what type of relationship they are in.
+
+00:18:33.000 --> 00:18:37.000
+Hope! This is Krisha clear, everyone?
+
+00:18:37.000 --> 00:18:43.000
+Can I get a quick thumbs up?
+
+00:18:43.000 --> 00:18:46.000
+Those who film CSA background,
+
+00:18:46.000 --> 00:18:50.000
+Okay, in your project documentation, if you open it, definitely there's a one ER diagram.
+
+00:18:50.000 --> 00:18:53.000
+And when you join in a company for a project,
+
+00:18:53.000 --> 00:18:57.000
+So, you can ask them, can I get a yard diagram? Because…
+
+00:18:57.000 --> 00:18:59.000
+A project may have…
+
+00:18:59.000 --> 00:19:07.000
+60 tables, 80 tables, 100 tables also. A project can have more than 100 tables also, a project can have it.
+
+00:19:07.000 --> 00:19:12.000
+Sir, how do I know what type of relationship they are in? Yeah, in that case, you should ask them,
+
+00:19:12.000 --> 00:19:17.000
+Uh, can I have a relation… entity relationship diagram?
+
+00:19:17.000 --> 00:19:21.000
+Now, I'll show you one few diagrams here. So, in Google also, you can search it.
+
+00:19:21.000 --> 00:19:23.000
+A sample…
+
+00:19:23.000 --> 00:19:29.000
+sample ER diagram, or you can give any project name, guys.
+
+00:19:29.000 --> 00:19:32.000
+So, I'll be giving the project name some online shopping.
+
+00:19:32.000 --> 00:19:36.000
+Uh, you can search for online shopping, hospital, student,
+
+00:19:36.000 --> 00:19:40.000
+student management system, banking management system,
+
+00:19:40.000 --> 00:19:42.000
+Okay, like that, guys, you can search it.
+
+00:19:42.000 --> 00:19:44.000
+Our e-commerce application,
+
+00:19:44.000 --> 00:19:47.000
+Okay, uh, yeah, you can search it, guys.
+
+00:19:47.000 --> 00:19:51.000
+Okay, yeah, sampleria diagram. Now, I'll be searching for online shopping system.
+
+00:19:51.000 --> 00:19:54.000
+So, I'll get a one diagram, actually.
+
+00:19:54.000 --> 00:20:00.000
+Okay, so by looking in the diagram only, we can understand, you know, what type of relationship they are having it.
+
+00:20:00.000 --> 00:20:05.000
+So if you go to the images… yeah, guys, you can see the images.
+
+00:20:05.000 --> 00:20:06.000
+So maybe I can open any one of them.
+
+00:20:06.000 --> 00:20:10.000
+Yeah. Let me open this…
+
+00:20:10.000 --> 00:20:18.000
+Yeah, let me open this. Open a new tab.
+
+00:20:18.000 --> 00:20:20.000
+Yeah, let's… let me zoom it.
+
+00:20:20.000 --> 00:20:23.000
+Now, a first question…
+
+00:20:23.000 --> 00:20:28.000
+To everyone, how many entities are there in this table? I mean, in this project?
+
+00:20:28.000 --> 00:20:32.000
+How many entities are there?
+
+00:20:32.000 --> 00:20:33.000
+8787.
+
+00:20:33.000 --> 00:20:35.000
+Yes, sir
+
+00:20:35.000 --> 00:20:42.000
+So, now you have some representation, okay? A project may be having n number of tables, but by looking at the ER diagram, we can identify
+
+00:20:42.000 --> 00:20:45.000
+How many tables are there in the project? Entities are nothing but tables, so…
+
+00:20:45.000 --> 00:20:48.000
+If you see customers, products,
+
+00:20:48.000 --> 00:20:50.000
+Accounts, payments, cart,
+
+00:20:50.000 --> 00:20:53.000
+And brand, and a cart item.
+
+00:20:53.000 --> 00:21:00.000
+I think 4 plus 3, 7 only. Oh, not 7? Yeah, I think 8, yeah, 8 tables are there.
+
+00:21:00.000 --> 00:21:02.000
+Now, let's talk about a customer, guys.
+
+00:21:02.000 --> 00:21:06.000
+This is your customer, right? You can see customer ID,
+
+00:21:06.000 --> 00:21:07.000
+I think underscore him missing here.
+
+00:21:07.000 --> 00:21:09.000
+Okay, customer ID?
+
+00:21:09.000 --> 00:21:12.000
+And, uh, customer password?
+
+00:21:12.000 --> 00:21:14.000
+And, uh, customer first name?
+
+00:21:14.000 --> 00:21:16.000
+Uh…
+
+00:21:16.000 --> 00:21:19.000
+And here is, you know, address, home address?
+
+00:21:19.000 --> 00:21:26.000
+Last name, contact number, email. They're all attributes, guys. So, your customer having 3 plus 4, 7 attributes.
+
+00:21:26.000 --> 00:21:29.000
+It means 7 columns, 7-7 columns.
+
+00:21:29.000 --> 00:21:31.000
+Now, if you see products,
+
+00:21:31.000 --> 00:21:36.000
+Product description, product name, product ID,
+
+00:21:36.000 --> 00:21:38.000
+Product to price? Yeah, there are four columns are there.
+
+00:21:38.000 --> 00:21:41.000
+Now, if you see the relationship, guys, a customer…
+
+00:21:41.000 --> 00:21:43.000
+can buy products.
+
+00:21:43.000 --> 00:21:48.000
+But a customer can buy multiple products, right? So, it is a one-to-many relationship.
+
+00:21:48.000 --> 00:21:51.000
+One-to-one-to-many relationship, okay?
+
+00:21:51.000 --> 00:21:56.000
+So, yeah, and now, yeah, similarly, guys, you can see here, a customer has…
+
+00:21:56.000 --> 00:22:00.000
+you know, account, see? A customer has accounts.
+
+00:22:00.000 --> 00:22:04.000
+Again, account table has account number, account type, and balance.
+
+00:22:04.000 --> 00:22:08.000
+And customer does the payment, right? So whenever you do the payment,
+
+00:22:08.000 --> 00:22:16.000
+Yeah. How much amount he did? Notice the payment ID, and payment type, whether it is a debit card or a credit card, what type of payment it is stated.
+
+00:22:16.000 --> 00:22:25.000
+And once the pay… and yeah, once it is done, yeah, your car tenants will be moved into the order, you see, cart ID and total cost will be there.
+
+00:22:25.000 --> 00:22:29.000
+So, maybe I'll go with one more…
+
+00:22:29.000 --> 00:22:33.000
+table.
+
+00:22:33.000 --> 00:22:36.000
+So maybe I'll show you one more also. Let's say…
+
+00:22:36.000 --> 00:22:39.000
+Uh, one hospital.
+
+00:22:39.000 --> 00:22:43.000
+our hotel… you can search it, guys, please. Hotel, hospital.
+
+00:22:43.000 --> 00:22:47.000
+Okay? Yeah, this is a hotel management, we'll see.
+
+00:22:47.000 --> 00:22:57.000
+So Iron Hotel. Maybe I'll take the second one.
+
+00:22:57.000 --> 00:22:59.000
+Yeah. So, guys, if you see here,
+
+00:22:59.000 --> 00:23:03.000
+Hotel, department, staff,
+
+00:23:03.000 --> 00:23:06.000
+rooms, guest reservation. These are all the entities.
+
+00:23:06.000 --> 00:23:09.000
+And the rectangular boxes are their relationship.
+
+00:23:09.000 --> 00:23:11.000
+Rectangular boxes are a relationship.
+
+00:23:11.000 --> 00:23:17.000
+Okay, now if you see, guys, hotel, uh, yeah, uh, hotel, hotel name?
+
+00:23:17.000 --> 00:23:21.000
+rooms, rating, location. I think hotel ID is missing here.
+
+00:23:21.000 --> 00:23:24.000
+Next, rooms, if you see, uh, room status, available or not.
+
+00:23:24.000 --> 00:23:27.000
+Room category, AC or non-AC?
+
+00:23:27.000 --> 00:23:29.000
+And room number. It's a primary key, see, underscore.
+
+00:23:29.000 --> 00:23:32.000
+Andrent, what is the price for it?
+
+00:23:32.000 --> 00:23:38.000
+Okay, so yeah, like this, guys, whenever you're developing a project, or when you're under-developing in a project,
+
+00:23:38.000 --> 00:23:43.000
+There should be a ER diagram that… with this ER diagram only, we'll come to know.
+
+00:23:43.000 --> 00:23:46.000
+I will come to know how many entities are there in a project.
+
+00:23:46.000 --> 00:23:49.000
+I hope this is clear, everyone.
+
+00:23:49.000 --> 00:23:51.000
+Nice, what is the purpose of VR diagram?
+
+00:23:51.000 --> 00:24:02.000
+Everyone else clear?
+
+00:24:02.000 --> 00:24:04.000
+Okay, actually, the next session I was planning…
+
+00:24:04.000 --> 00:24:08.000
+a session on DBVR software, don't miss it.
+
+00:24:08.000 --> 00:24:09.000
+Okay, db viewer?
+
+00:24:09.000 --> 00:24:13.000
+So, debugger is a client software.
+
+00:24:13.000 --> 00:24:15.000
+client software. It's a client software.
+
+00:24:15.000 --> 00:24:17.000
+So, here…
+
+00:24:17.000 --> 00:24:23.000
+I'll show you how the ER diagrams will show you, practically, for whatever the tables we created, okay?
+
+00:24:23.000 --> 00:24:27.000
+So tomorrow, tomorrow I'll… I'll plan this workshop, okay?
+
+00:24:27.000 --> 00:24:32.000
+Uh, not workshop, it's just, you know, a 20-minute session. So, because in a… when you join any project,
+
+00:24:32.000 --> 00:24:39.000
+You'll be using DBVR only. We're not using this MySQL and all in our laptops, okay?
+
+00:24:39.000 --> 00:24:44.000
+So, I think I'm done with this. Next, we'll go with, you know, the DBMS keys.
+
+00:24:44.000 --> 00:24:48.000
+And yeah, before that, let me elaborate you the relationships once again.
+
+00:24:48.000 --> 00:24:51.000
+Relationship view, once again.
+
+00:24:51.000 --> 00:24:54.000
+Uh, guys, let's take an example. Student is there.
+
+00:24:54.000 --> 00:24:56.000
+student is there.
+
+00:24:56.000 --> 00:24:58.000
+A student can have…
+
+00:24:58.000 --> 00:25:06.000
+A student can have one other number, or many other numbers.
+
+00:25:06.000 --> 00:25:08.000
+Man… huh?
+
+00:25:08.000 --> 00:25:09.000
+One, sir. One, sir.
+
+00:25:09.000 --> 00:25:12.000
+Uh, so… so?
+
+00:25:12.000 --> 00:25:15.000
+We can consider a student to ADAR,
+
+00:25:15.000 --> 00:25:18.000
+is a one-to-one relationship.
+
+00:25:18.000 --> 00:25:22.000
+A student to ADAR is a one-to-one. A student is a one-table?
+
+00:25:22.000 --> 00:25:24.000
+Ah, that is another table.
+
+00:25:24.000 --> 00:25:26.000
+So both are having one-to-one relationship.
+
+00:25:26.000 --> 00:25:34.000
+Both are having one-to-one. So, a student, uh… a student, uh, yeah, uh, definitely has only student details.
+
+00:25:34.000 --> 00:25:38.000
+Ada has its only other details, but the user should be a one relation.
+
+00:25:38.000 --> 00:25:41.000
+Which ID belongs to which Aadar?
+
+00:25:41.000 --> 00:25:44.000
+And which other ready belongs to which student?
+
+00:25:44.000 --> 00:25:49.000
+Okay? Similarly, I just now explained one example, that is, you know, one-to-one many.
+
+00:25:49.000 --> 00:25:52.000
+That is, a course…
+
+00:25:52.000 --> 00:25:55.000
+Yeah, maybe we'll go with this, yeah.
+
+00:25:55.000 --> 00:25:57.000
+One customer, hmm?
+
+00:25:57.000 --> 00:25:59.000
+One, one customer, uh…
+
+00:25:59.000 --> 00:26:03.000
+can buy… can buy multiple products.
+
+00:26:03.000 --> 00:26:05.000
+Okay, multiple, multiple products. So…
+
+00:26:05.000 --> 00:26:07.000
+This is, we can say, one-to-many relationship.
+
+00:26:07.000 --> 00:26:10.000
+one-to-many relationship. And here, mini-to-one means?
+
+00:26:10.000 --> 00:26:14.000
+One product… one product, let's say iPhone 15 is there.
+
+00:26:14.000 --> 00:26:20.000
+That can be ordered by many customers. So, that is also, you know, many-to-one relationship.
+
+00:26:20.000 --> 00:26:22.000
+And if you ask me many minute to one,
+
+00:26:22.000 --> 00:26:25.000
+Let's say course…
+
+00:26:25.000 --> 00:26:29.000
+And let's say, student. This is a best example, I should say, always.
+
+00:26:29.000 --> 00:26:31.000
+Courts and student.
+
+00:26:31.000 --> 00:26:33.000
+For a Java course,
+
+00:26:33.000 --> 00:26:36.000
+Many students can join, correct?
+
+00:26:36.000 --> 00:26:38.000
+Right? For a Java course.
+
+00:26:38.000 --> 00:26:41.000
+Many students can join.
+
+00:26:41.000 --> 00:26:44.000
+One student can join for many courses.
+
+00:26:44.000 --> 00:26:46.000
+like, Java, Python UI?
+
+00:26:46.000 --> 00:26:48.000
+Right? Great. Hope.
+
+00:26:48.000 --> 00:26:51.000
+This is clear, everyone?
+
+00:26:51.000 --> 00:26:58.000
+Guys, the relationship between the entities, one-to-one, one-to-many, and many-to-one?
+
+00:26:58.000 --> 00:27:00.000
+Can I get a quick thumbs up?
+
+00:27:00.000 --> 00:27:03.000
+This is called as association, guys.
+
+00:27:03.000 --> 00:27:06.000
+Association between the entities.
+
+00:27:06.000 --> 00:27:12.000
+Association between entities. Association between entities.
+
+00:27:12.000 --> 00:27:15.000
+Okay, let's talk about a key scene in DBMS.
+
+00:27:15.000 --> 00:27:18.000
+Keys in DBM, huh?
+
+00:27:18.000 --> 00:27:20.000
+Uh, first, you should know what is a key.
+
+00:27:20.000 --> 00:27:24.000
+Uh, because I have never given a definition this.
+
+00:27:24.000 --> 00:27:27.000
+So, a key…
+
+00:27:27.000 --> 00:27:29.000
+is a column?
+
+00:27:29.000 --> 00:27:31.000
+A key is a column.
+
+00:27:31.000 --> 00:27:35.000
+column, is user 2…
+
+00:27:35.000 --> 00:27:37.000
+Identify…
+
+00:27:37.000 --> 00:27:39.000
+a row…
+
+00:27:39.000 --> 00:27:42.000
+a row, uniquely,
+
+00:27:42.000 --> 00:27:48.000
+In the table. Ready the definition twice and thrice.
+
+00:27:48.000 --> 00:27:50.000
+Okay, I'm giving you, first of all, definition of the key.
+
+00:27:50.000 --> 00:27:52.000
+A key is a column.
+
+00:27:52.000 --> 00:27:54.000
+Okay, key is a column, any column.
+
+00:27:54.000 --> 00:27:56.000
+A key is a column.
+
+00:27:56.000 --> 00:27:58.000
+It is user 2.
+
+00:27:58.000 --> 00:28:03.000
+Okay, if you use it to identify error…
+
+00:28:03.000 --> 00:28:05.000
+A row means one row, uniquely in the table.
+
+00:28:05.000 --> 00:28:09.000
+Okay, if you're… I'll go with one quick example here.
+
+00:28:09.000 --> 00:28:12.000
+Okay? I'll go… quick example here.
+
+00:28:12.000 --> 00:28:29.000
+If I write, uh, let's go with the books table.
+
+00:28:29.000 --> 00:28:32.000
+Guys, we'll go with this question and answer. So, you'll come to know what is key.
+
+00:28:32.000 --> 00:28:41.000
+How many columns are there here in this table?
+
+00:28:41.000 --> 00:28:45.000
+How many columns are there in this table?
+
+00:28:45.000 --> 00:28:46.000
+3
+
+00:28:46.000 --> 00:28:50.000
+Okay, so, uh, first column, second column,
+
+00:28:50.000 --> 00:28:52.000
+Third column, okay?
+
+00:28:52.000 --> 00:28:56.000
+But since the table has 3 columns,
+
+00:28:56.000 --> 00:29:02.000
+Okay, since the table has 3 columns, we cannot say all are keys, guys.
+
+00:29:02.000 --> 00:29:06.000
+Now, we cannot say, you know, all or not keys. I'll repeat.
+
+00:29:06.000 --> 00:29:07.000
+All columns…
+
+00:29:07.000 --> 00:29:10.000
+All columns cannot be
+
+00:29:10.000 --> 00:29:13.000
+Okay? Cannot be a key.
+
+00:29:13.000 --> 00:29:16.000
+cannot be a key. Sir, what is your proof? I'll tell you the proof.
+
+00:29:16.000 --> 00:29:20.000
+All columns cannot be a key. I'll repeat.
+
+00:29:20.000 --> 00:29:27.000
+All columns cannot be a key. So, I'll give you the example. I'm sure you'll understand.
+
+00:29:27.000 --> 00:29:29.000
+Now, if I write a query,
+
+00:29:29.000 --> 00:29:31.000
+Select star from…
+
+00:29:31.000 --> 00:29:34.000
+Uh, books?
+
+00:29:34.000 --> 00:29:36.000
+Where… where…
+
+00:29:36.000 --> 00:29:39.000
+name is equal to…
+
+00:29:39.000 --> 00:29:41.000
+Where name is equal to C.
+
+00:29:41.000 --> 00:29:45.000
+Take your time, and tell me the answer.
+
+00:29:45.000 --> 00:29:47.000
+Take your time and tell me the answers.
+
+00:29:47.000 --> 00:29:53.000
+This query will return one row or many rows. Wait, wait, don't look at only this table data.
+
+00:29:53.000 --> 00:29:57.000
+In a general case, can…
+
+00:29:57.000 --> 00:30:06.000
+A books table has multiple books with the same name.
+
+00:30:06.000 --> 00:30:10.000
+Also, in which
+
+00:30:10.000 --> 00:30:13.000
+Hey, no, right? I mean, can be same name, right?
+
+00:30:13.000 --> 00:30:18.000
+MookSim can be same, but I'll go with one more quick example. I know it's a little bit…
+
+00:30:18.000 --> 00:30:22.000
+difficult here. I'll go with this.
+
+00:30:22.000 --> 00:30:27.000
+Select staff from employees with name equal to, uh, let's say…
+
+00:30:27.000 --> 00:30:30.000
+Uh… Deva.
+
+00:30:30.000 --> 00:30:32.000
+tell me, guys, this query,
+
+00:30:32.000 --> 00:30:38.000
+We'll return one row or mini row.
+
+00:30:38.000 --> 00:30:41.000
+Many
+
+00:30:41.000 --> 00:30:44.000
+Huh? Many rows. Why?
+
+00:30:44.000 --> 00:30:47.000
+Because many people can have a name as
+
+00:30:47.000 --> 00:30:50.000
+Excellent money. And what is the definition of key I given?
+
+00:30:50.000 --> 00:30:52.000
+A key is a column?
+
+00:30:52.000 --> 00:30:55.000
+Which is to identify a row uniquely, right?
+
+00:30:55.000 --> 00:30:59.000
+I'll repeat, a key is a column, which you use it to identify a row uniquely.
+
+00:30:59.000 --> 00:31:03.000
+Now, in where class…
+
+00:31:03.000 --> 00:31:04.000
+I'm using one column.
+
+00:31:04.000 --> 00:31:06.000
+In where class, I'm using one column.
+
+00:31:06.000 --> 00:31:09.000
+with some value, okay?
+
+00:31:09.000 --> 00:31:11.000
+And it is not a primary kiwi, no.
+
+00:31:11.000 --> 00:31:15.000
+But when you run this query, you're getting one row or many rows.
+
+00:31:15.000 --> 00:31:23.000
+Please answer me one more time.
+
+00:31:23.000 --> 00:31:29.000
+This query written in one row or mini row.
+
+00:31:29.000 --> 00:31:30.000
+Many roses
+
+00:31:30.000 --> 00:31:34.000
+Alright, simple answer, man. This query will return many rows.
+
+00:31:34.000 --> 00:31:37.000
+Hence… hence, we can conclude
+
+00:31:37.000 --> 00:31:40.000
+Name is… name…
+
+00:31:40.000 --> 00:31:42.000
+column… column…
+
+00:31:42.000 --> 00:31:48.000
+cannot be a key. How many of you agree with this example?
+
+00:31:48.000 --> 00:31:56.000
+Guys, the above-codile returned many rows. Hence, name column cannot be a key, because the definition of a key is a key…
+
+00:31:56.000 --> 00:31:59.000
+Is a column in a table is used to identify one row.
+
+00:31:59.000 --> 00:32:02.000
+Okay, one… I'll go with one more example.
+
+00:32:02.000 --> 00:32:06.000
+So, let's start from employees, where city is equal to…
+
+00:32:06.000 --> 00:32:09.000
+Where city is equal to Varangal.
+
+00:32:09.000 --> 00:32:12.000
+Okay, where state is equal to variable? Chello, tell me, guys, now…
+
+00:32:12.000 --> 00:32:18.000
+This query will turn one row or mini-row. Come on.
+
+00:32:18.000 --> 00:32:20.000
+Oh. Why?
+
+00:32:20.000 --> 00:32:21.000
+Wait.
+
+00:32:21.000 --> 00:32:25.000
+Minerals. Minerals
+
+00:32:25.000 --> 00:32:28.000
+Okay, many people can… belongs to Wangal City.
+
+00:32:28.000 --> 00:32:31.000
+Right? Yeah, we can go with the Hyderabad also.
+
+00:32:31.000 --> 00:32:36.000
+Then, we can consider city column also cannot be a key.
+
+00:32:36.000 --> 00:32:38.000
+And now let me take where…
+
+00:32:38.000 --> 00:32:44.000
+ID, okay, let's say e-employee ID is equal to…
+
+00:32:44.000 --> 00:32:50.000
+119… now, tell me, guys, so you'll get one row or mini row?
+
+00:32:50.000 --> 00:32:51.000
+One drop.
+
+00:32:51.000 --> 00:32:52.000
+Come on. Come on, quickly!
+
+00:32:52.000 --> 00:32:53.000
+One room
+
+00:32:53.000 --> 00:32:54.000
+Yeah, right, definitely, guys, we'll get, you know, only one row.
+
+00:32:54.000 --> 00:32:55.000
+One row.
+
+00:32:55.000 --> 00:33:00.000
+Now, can I consider EMP ID is in a key?
+
+00:33:00.000 --> 00:33:04.000
+Man ?
+
+00:33:04.000 --> 00:33:05.000
+So
+
+00:33:05.000 --> 00:33:06.000
+Yes, sir
+
+00:33:06.000 --> 00:33:11.000
+Now, let me give you the definition again. A key…
+
+00:33:11.000 --> 00:33:12.000
+is a column in your database table?
+
+00:33:12.000 --> 00:33:16.000
+A key is a column in a database table.
+
+00:33:16.000 --> 00:33:20.000
+Which uses to identify arrow uniquely, one row uniquely.
+
+00:33:20.000 --> 00:33:23.000
+I'll go with one more quick example here.
+
+00:33:23.000 --> 00:33:25.000
+Select start from employees, where…
+
+00:33:25.000 --> 00:33:29.000
+Where phone number is equal to some phone number.
+
+00:33:29.000 --> 00:33:35.000
+Now, tell me, guys, this will return one row or mini-row, come on.
+
+00:33:35.000 --> 00:33:36.000
+One
+
+00:33:36.000 --> 00:33:39.000
+We have one row, then we can consider…
+
+00:33:39.000 --> 00:33:42.000
+Phone is also… phone is also…
+
+00:33:42.000 --> 00:33:44.000
+can be a key here, correct? Undoubtedly?
+
+00:33:44.000 --> 00:33:46.000
+We can consider this is also one key.
+
+00:33:46.000 --> 00:33:52.000
+Right? And let me go with one more example. Sarekstar from Employee, where…
+
+00:33:52.000 --> 00:33:54.000
+Where, uh, other is equal to…
+
+00:33:54.000 --> 00:33:57.000
+other is equal to… like this.
+
+00:33:57.000 --> 00:34:01.000
+Uh, I know, tell me, guys, you'll get one hour or mini-row?
+
+00:34:01.000 --> 00:34:02.000
+One row.
+
+00:34:02.000 --> 00:34:06.000
+Correct. So, then we can consider, hence, other…
+
+00:34:06.000 --> 00:34:13.000
+Column can be a key. Hope everyone clear? The definition of what is key, and the examples.
+
+00:34:13.000 --> 00:34:15.000
+Can I get a quick thumbs up? Quickly, please?
+
+00:34:15.000 --> 00:34:19.000
+Because I have to explain all the 6 types of case.
+
+00:34:19.000 --> 00:34:22.000
+Now you know what is key, correct?
+
+00:34:22.000 --> 00:34:26.000
+Right? So, all non-primary keys…
+
+00:34:26.000 --> 00:34:31.000
+All non-primary keys, you should not consider as any case. Like, you know, name…
+
+00:34:31.000 --> 00:34:34.000
+city… there are a lot of duplicates now.
+
+00:34:34.000 --> 00:34:37.000
+Right? Their values can be duplicate, nah.
+
+00:34:37.000 --> 00:34:41.000
+Right? A name column can have multiple people with the same name.
+
+00:34:41.000 --> 00:34:47.000
+A city column can have multiple pools with the same hydroxity, but whereas employee ID column,
+
+00:34:47.000 --> 00:34:50.000
+cannot have a duplicate ID.
+
+00:34:50.000 --> 00:34:54.000
+Right? Because you'll be declaring employee IDS??
+
+00:34:54.000 --> 00:34:57.000
+Now, guys, what is a constraint we give?
+
+00:34:57.000 --> 00:35:02.000
+Employee ID has declared it. What is the constraint?
+
+00:35:02.000 --> 00:35:03.000
+Unique
+
+00:35:03.000 --> 00:35:07.000
+Yeah, you know, primary… now, tell me the definition of primary key?
+
+00:35:07.000 --> 00:35:13.000
+Okay, so definition of primary key.
+
+00:35:13.000 --> 00:35:16.000
+used to Unicline table
+
+00:35:16.000 --> 00:35:20.000
+Ah, it used you to identify your uniquely, wonderful, and…
+
+00:35:20.000 --> 00:35:24.000
+There are two points you ought to tell. One is it does not all or duplicate, does not allow empty.
+
+00:35:24.000 --> 00:35:32.000
+Correct? Now, what about the phone number, guys? Can I declare a phone number as a primary key?
+
+00:35:32.000 --> 00:35:36.000
+Can I declare a phone number as a primary key in employee table?
+
+00:35:36.000 --> 00:35:37.000
+Sure, sir.
+
+00:35:37.000 --> 00:35:38.000
+Why?
+
+00:35:38.000 --> 00:35:46.000
+One employee have… other one table have one primary
+
+00:35:46.000 --> 00:35:47.000
+Thank you.
+
+00:35:47.000 --> 00:35:48.000
+Nice, nice. But how can I avoid duplicates for a phone number column? And how can I avoid an empty wallets?
+
+00:35:48.000 --> 00:35:49.000
+Not norm plus your…
+
+00:35:49.000 --> 00:35:54.000
+Uh, so, it should be declared not null plus unique, right?
+
+00:35:54.000 --> 00:35:59.000
+unique, right? Unique, right? So, and what about your other…
+
+00:35:59.000 --> 00:36:06.000
+These are also the same use case, or can I declare rather also a primary key?
+
+00:36:06.000 --> 00:36:09.000
+Guys, come on.
+
+00:36:09.000 --> 00:36:10.000
+No, sir, not, ma'am, plus…
+
+00:36:10.000 --> 00:36:13.000
+We can declared as a primary care.
+
+00:36:13.000 --> 00:36:15.000
+No, no, no, a table can have only one primary key, no?
+
+00:36:15.000 --> 00:36:21.000
+You already declared employed as a primary key, so you cannot declare your Radar as a one more primary key.
+
+00:36:21.000 --> 00:36:26.000
+Okay, again, same rule we'll follow. Other, we have to declare with not called and unique.
+
+00:36:26.000 --> 00:36:32.000
+Hope, up to here, clears everyone.
+
+00:36:32.000 --> 00:36:34.000
+Okay. Now, in this example,
+
+00:36:34.000 --> 00:36:37.000
+phone number, and Aadar.
+
+00:36:37.000 --> 00:36:40.000
+In this example, phone number and ADAR
+
+00:36:40.000 --> 00:36:43.000
+called as alternate case.
+
+00:36:43.000 --> 00:36:45.000
+Okay, so you're learning one more key today.
+
+00:36:45.000 --> 00:36:49.000
+Okay, uh, that is, you know, alternate key.
+
+00:36:49.000 --> 00:36:52.000
+Your EMPD, definitely a primary key?
+
+00:36:52.000 --> 00:36:55.000
+But your phone number is an alternate key in this table.
+
+00:36:55.000 --> 00:37:00.000
+There are other also, you know, one more alternate key. Sir Y.
+
+00:37:00.000 --> 00:37:02.000
+I think if I write…
+
+00:37:02.000 --> 00:37:04.000
+Phone in where class…
+
+00:37:04.000 --> 00:37:11.000
+If I read ADAR in where class, definitely you'll get one row. There's no chance that you'll get many rows.
+
+00:37:11.000 --> 00:37:17.000
+Correct? That's the reason they're called as alternate key. Definitely, primary key is have only one key.
+
+00:37:17.000 --> 00:37:23.000
+It is also written in one row. But other than EM… other than employee ID, whatever the keys which is used to identify one row,
+
+00:37:23.000 --> 00:37:25.000
+Other than primary key,
+
+00:37:25.000 --> 00:37:30.000
+In a table, if any column, you use it to identify one row uniquely.
+
+00:37:30.000 --> 00:37:35.000
+Then that column's called as alternate case. So, in this example, in employee table,
+
+00:37:35.000 --> 00:37:45.000
+Phone number and other columns are considered as alternate case. I hope everyone cleared what I mean by alternate case.
+
+00:37:45.000 --> 00:37:54.000
+Guys, I need a confirmation from everyone.
+
+00:37:54.000 --> 00:37:56.000
+Okay, okay, fine, thank you.
+
+00:37:56.000 --> 00:37:59.000
+I'll be deleting this, cluster 3.
+
+00:37:59.000 --> 00:38:02.000
+Okay, I'll be deleting first to three.
+
+00:38:02.000 --> 00:38:04.000
+Now, I'll write one more query.
+
+00:38:04.000 --> 00:38:07.000
+Okay, I'll write one more query, and you have to tell me…
+
+00:38:07.000 --> 00:38:09.000
+Uh, how many rows it will return?
+
+00:38:09.000 --> 00:38:13.000
+Uh, where employer equal to 119?
+
+00:38:13.000 --> 00:38:15.000
+and name equal to Chanty.
+
+00:38:15.000 --> 00:38:19.000
+Tell me, guys, how many rows this query will return.
+
+00:38:19.000 --> 00:38:27.000
+Come on, how many… how many rows this query will return?
+
+00:38:27.000 --> 00:38:30.000
+Hey, uh, don't waste the time.
+
+00:38:30.000 --> 00:38:33.000
+This query will return how many rows?
+
+00:38:33.000 --> 00:38:37.000
+Uh, any chance that more than one row?
+
+00:38:37.000 --> 00:38:38.000
+No chance, sir.
+
+00:38:38.000 --> 00:38:42.000
+No way, because both conditions should be satisfied, right? We are using AND.
+
+00:38:42.000 --> 00:38:46.000
+So, if employee 119, his name should be Chanty.
+
+00:38:46.000 --> 00:38:50.000
+if his name is some other than Shanti, aero cannot be fetched.
+
+00:38:50.000 --> 00:38:54.000
+Right? So this… this query also written one.
+
+00:38:54.000 --> 00:38:56.000
+Okay, and let's say I'll be writing…
+
+00:38:56.000 --> 00:39:00.000
+phone, some phone.
+
+00:39:00.000 --> 00:39:07.000
+Okay, some phone, and name equal to 20. Again, tell me, guys, one row or many row?
+
+00:39:07.000 --> 00:39:11.000
+One row or mini row?
+
+00:39:11.000 --> 00:39:12.000
+One row, sir.
+
+00:39:12.000 --> 00:39:14.000
+Oh, one row, let's say I have an Aadar.
+
+00:39:14.000 --> 00:39:17.000
+Okay? Uh, like this.
+
+00:39:17.000 --> 00:39:19.000
+And let's say now, this time I'm taking city.
+
+00:39:19.000 --> 00:39:24.000
+However, now guys, tell me, this time, one row or many row?
+
+00:39:24.000 --> 00:39:25.000
+One row only, every time. Correct, uh…
+
+00:39:25.000 --> 00:39:26.000
+One row
+
+00:39:26.000 --> 00:39:30.000
+So, EMP ID?
+
+00:39:30.000 --> 00:39:35.000
+Alone, phone number?
+
+00:39:35.000 --> 00:39:36.000
+Alone?
+
+00:39:36.000 --> 00:39:39.000
+Aadar alone?
+
+00:39:39.000 --> 00:39:44.000
+EMP ID with name combination?
+
+00:39:44.000 --> 00:39:46.000
+EMPAD… sorry.
+
+00:39:46.000 --> 00:39:49.000
+phone with… phone with…
+
+00:39:49.000 --> 00:39:53.000
+Name combination?
+
+00:39:53.000 --> 00:39:55.000
+other with city combination?
+
+00:39:55.000 --> 00:39:58.000
+Like that, like that…
+
+00:39:58.000 --> 00:40:02.000
+With this all combinations, you'll be getting one row uniquely, right?
+
+00:40:02.000 --> 00:40:05.000
+You'll be hitting one row uniquely, correct?
+
+00:40:05.000 --> 00:40:08.000
+With this, all the combination. Alone, these three?
+
+00:40:08.000 --> 00:40:12.000
+And with the combination of anything, employee ID with name, hmm?
+
+00:40:12.000 --> 00:40:15.000
+or employee with Citi!
+
+00:40:15.000 --> 00:40:18.000
+Alright? With this all combination, we'll get one row uniquely correct.
+
+00:40:18.000 --> 00:40:21.000
+You agree or not?
+
+00:40:21.000 --> 00:40:24.000
+Guys, you'll be agreeing or not?
+
+00:40:24.000 --> 00:40:28.000
+Come on, guys. You'll be agreeing or not, with this whole combination in a where class.
+
+00:40:28.000 --> 00:40:30.000
+We are getting only one row, correct?
+
+00:40:30.000 --> 00:40:33.000
+Yeah, then in that case, we have to call
+
+00:40:33.000 --> 00:40:38.000
+These are all… okay, these are all we have to call us something, you know?
+
+00:40:38.000 --> 00:40:39.000
+candidate case.
+
+00:40:39.000 --> 00:40:44.000
+We have to call it something, you know, candidate can. All our constraints, you know, candidate case.
+
+00:40:44.000 --> 00:40:47.000
+But in this all-candidate case,
+
+00:40:47.000 --> 00:40:50.000
+Guys, in this all candidate keys.
+
+00:40:50.000 --> 00:40:55.000
+Employer ID, phone number, Aadar alone,
+
+00:40:55.000 --> 00:40:57.000
+Alone, we have took only these three,
+
+00:40:57.000 --> 00:41:01.000
+Only these three we have to call as supercase.
+
+00:41:01.000 --> 00:41:04.000
+We have to call this something, you know, super key. So this is a super key.
+
+00:41:04.000 --> 00:41:07.000
+Okay, this is also a super key.
+
+00:41:07.000 --> 00:41:13.000
+This is also in a super key, and this is also a super key. So, we'll go with the notes, then you'll understood much better.
+
+00:41:13.000 --> 00:41:16.000
+Okay, but you understood what is keys and all?
+
+00:41:16.000 --> 00:41:22.000
+You understood what his keys and all definition point of view. We'll go with all the types of keys now.
+
+00:41:22.000 --> 00:41:27.000
+Okay, so I have some PDF for you?
+
+00:41:27.000 --> 00:41:31.000
+Yeah, I have a PDF.
+
+00:41:31.000 --> 00:41:34.000
+Okay, guys, we'll go with this. So, this is a customers table.
+
+00:41:34.000 --> 00:41:40.000
+Uh, which has a customer ID, name, email, city, phone, and country. Hello, I need some response.
+
+00:41:40.000 --> 00:41:49.000
+Which one is the primary key?
+
+00:41:49.000 --> 00:41:50.000
+Okay, what about the email?
+
+00:41:50.000 --> 00:41:51.000
+ID
+
+00:41:51.000 --> 00:41:54.000
+phone, email and phone.
+
+00:41:54.000 --> 00:41:55.000
+Alternate cases
+
+00:41:55.000 --> 00:41:56.000
+Alternate fees
+
+00:41:56.000 --> 00:42:00.000
+Excellent, excellent. Alternate case. What about a name?
+
+00:42:00.000 --> 00:42:05.000
+city? Country?
+
+00:42:05.000 --> 00:42:09.000
+non-primary case, you should say, or you can say non-case.
+
+00:42:09.000 --> 00:42:10.000
+Not Kiss.
+
+00:42:10.000 --> 00:42:20.000
+If I write name equal to John Smith, multiple rows can be happened. If I write city equal to new, yeah, multiple PVP can belong to same. If I write country code US also, you can see multiple rows.
+
+00:42:20.000 --> 00:42:24.000
+Correct? So, name and city and country are all non-keys.
+
+00:42:24.000 --> 00:42:27.000
+ID, email, phone are keys, but…
+
+00:42:27.000 --> 00:42:29.000
+ID is a primary key?
+
+00:42:29.000 --> 00:42:32.000
+And email and phone are alternate case.
+
+00:42:32.000 --> 00:42:39.000
+Okay? Yeah, so first definition, if you see primary key, a primary key is a column that you uniquely identifies a row in the table.
+
+00:42:39.000 --> 00:42:48.000
+And primary key column cannot contain nulls, and cannot contain duplicates. This is, you know it. And the example for the EBO table is ID is a primary key. Any doubts?
+
+00:42:48.000 --> 00:42:56.000
+Can I get a quick thumbs up, so that I'll go to the second slide?
+
+00:42:56.000 --> 00:43:03.000
+Guys, if there is no queries, I'll go to the second slide.
+
+00:43:03.000 --> 00:43:05.000
+Okay, cello, we'll go to the second one now.
+
+00:43:05.000 --> 00:43:09.000
+Now, we have two tables, customers and orders.
+
+00:43:09.000 --> 00:43:13.000
+Customer Center. Can anyone identify a foreign key here?
+
+00:43:13.000 --> 00:43:17.000
+Take your time, and you have to tell which one is parent, which one is child.
+
+00:43:17.000 --> 00:43:20.000
+And you will tell which one is a foreign key.
+
+00:43:20.000 --> 00:43:22.000
+Customer ID is a foreign
+
+00:43:22.000 --> 00:43:31.000
+No, no. First, tell me which one is parent, which one is child.
+
+00:43:31.000 --> 00:43:32.000
+Why? Why money?
+
+00:43:32.000 --> 00:43:33.000
+Customer is a parent, and others are the child
+
+00:43:33.000 --> 00:43:37.000
+Because, we are using the customer ID in the orders
+
+00:43:37.000 --> 00:43:40.000
+Nice, nice. So, a customer-ready column.
+
+00:43:40.000 --> 00:43:43.000
+Which is values are taking from customers table.
+
+00:43:43.000 --> 00:43:47.000
+And yeah, as you said, customer array is the foreign key in an orders table, okay?
+
+00:43:47.000 --> 00:43:50.000
+Now, definition is, guys, if I say a foreign key,
+
+00:43:50.000 --> 00:43:53.000
+is a column in one table.
+
+00:43:53.000 --> 00:43:59.000
+Okay, uh, nothing but, uh, this one you can consider.
+
+00:43:59.000 --> 00:44:01.000
+One second, yeah, this one, guys, I'm talking about.
+
+00:44:01.000 --> 00:44:04.000
+A foreign key is a column in a one table.
+
+00:44:04.000 --> 00:44:09.000
+That refers to the primary key in another table, because it's referring
+
+00:44:09.000 --> 00:44:13.000
+The vial is from this table, primary case.
+
+00:44:13.000 --> 00:44:14.000
+There's a definition, guys.
+
+00:44:14.000 --> 00:44:20.000
+Read it one more time. A foreign key is a column in one table. One table means this is a table.
+
+00:44:20.000 --> 00:44:26.000
+Okay, and that refers to the primary key in another table. Another table means this is the table.
+
+00:44:26.000 --> 00:44:31.000
+And the table with the foreign key is called as child.
+
+00:44:31.000 --> 00:44:35.000
+The table with the foreign key is called child, like orders.
+
+00:44:35.000 --> 00:44:41.000
+And the table with the primary case reference as a parent table. And the example is customer ID is a foreign key.
+
+00:44:41.000 --> 00:44:43.000
+Can I get a quick thumbs up?
+
+00:44:43.000 --> 00:44:48.000
+So that I'll go to the next slide. Clear, everyone, what is foreign key?
+
+00:44:48.000 --> 00:44:55.000
+Everyone!
+
+00:44:55.000 --> 00:45:01.000
+Okay, cello. Next, uh, we'll go, you know, the next key. So, it is a customer table.
+
+00:45:01.000 --> 00:45:03.000
+Yeah, I was talking about a candidate, I guess guys.
+
+00:45:03.000 --> 00:45:10.000
+Candidate case. I think I need to slight change my definition, sorry. Maybe in the example I give in one, but yeah, this is the right one.
+
+00:45:10.000 --> 00:45:13.000
+In this table,
+
+00:45:13.000 --> 00:45:15.000
+In where class…
+
+00:45:15.000 --> 00:45:19.000
+Okay, in where class, if I use ID column,
+
+00:45:19.000 --> 00:45:22.000
+our email column, our phone number column,
+
+00:45:22.000 --> 00:45:27.000
+I'm repeating, if I write a where class for customer,
+
+00:45:27.000 --> 00:45:30.000
+And where classify it, ID column or email column, or phone column.
+
+00:45:30.000 --> 00:45:37.000
+Okay? So, you'll get one row or many rows.
+
+00:45:37.000 --> 00:45:38.000
+Yeah, so they're all called as CandidateKey.
+
+00:45:38.000 --> 00:45:39.000
+One row, sir.
+
+00:45:39.000 --> 00:45:45.000
+I think Adler Explain is super key, my bad. They're all, you know, candid case.
+
+00:45:45.000 --> 00:45:49.000
+Okay, so if you see, a candidate key is a column.
+
+00:45:49.000 --> 00:45:51.000
+Okay, okay, column.
+
+00:45:51.000 --> 00:45:52.000
+that Unity identify row,
+
+00:45:52.000 --> 00:46:00.000
+In a table. Hope this is clear for what is candidate key?
+
+00:46:00.000 --> 00:46:04.000
+Guys, uh, if you ask me what is candid key,
+
+00:46:04.000 --> 00:46:06.000
+a candidate key equal to…
+
+00:46:06.000 --> 00:46:08.000
+Primary key plus alternate case.
+
+00:46:08.000 --> 00:46:13.000
+A candidate key is equal to primary keys plus alternate keys. Agree, huh?
+
+00:46:13.000 --> 00:46:15.000
+Everyone?
+
+00:46:15.000 --> 00:46:17.000
+Agree a formula?
+
+00:46:17.000 --> 00:46:20.000
+Okay, cello. Let's go to the next one.
+
+00:46:20.000 --> 00:46:23.000
+Alternate, yeah, we just now learn it, see?
+
+00:46:23.000 --> 00:46:26.000
+An alternate key is a candidate key.
+
+00:46:26.000 --> 00:46:30.000
+We know it, uh, resolka candidate, alternate case.
+
+00:46:30.000 --> 00:46:36.000
+That was not chosen to be a primary care fit table, yeah, except the primary care remaining all our concerns, alternate key.
+
+00:46:36.000 --> 00:46:39.000
+Okay, so you can see email and phone number are alternate key.
+
+00:46:39.000 --> 00:46:44.000
+I hope everyone here on the four types of keys so far.
+
+00:46:44.000 --> 00:46:53.000
+I hope everyone clear on the four types of keys so far. Primary key, foreign key, candidate key, alternate key.
+
+00:46:53.000 --> 00:46:56.000
+Okay, and you remember in the previous… in the pain diagram,
+
+00:46:56.000 --> 00:47:01.000
+I was explaining, email, comma phone,
+
+00:47:01.000 --> 00:47:03.000
+Okay, sorry, email comma name?
+
+00:47:03.000 --> 00:47:07.000
+Email Karma City, email comma gender,
+
+00:47:07.000 --> 00:47:10.000
+Okay, and next, phone comma name?
+
+00:47:10.000 --> 00:47:13.000
+Phone karma City, phone comma age,
+
+00:47:13.000 --> 00:47:15.000
+Right? Again,
+
+00:47:15.000 --> 00:47:19.000
+other with name, other with city, Adar with H?
+
+00:47:19.000 --> 00:47:22.000
+All are considered as, you know, keys only, right?
+
+00:47:22.000 --> 00:47:25.000
+But there, are we representing one column or many columns?
+
+00:47:25.000 --> 00:47:27.000
+I mean, with, uh…
+
+00:47:27.000 --> 00:47:28.000
+Wonderful. One room
+
+00:47:28.000 --> 00:47:32.000
+No, no, no, no, no, no. Let me, let me repeat the question.
+
+00:47:32.000 --> 00:47:34.000
+Actually, I'll write it here.
+
+00:47:34.000 --> 00:47:37.000
+uh… let's say for this table,
+
+00:47:37.000 --> 00:47:40.000
+ID, comma name, if I write in where class.
+
+00:47:40.000 --> 00:47:42.000
+Like, where ID equal to 1?
+
+00:47:42.000 --> 00:47:51.000
+where add equal to 1, and name equal to John Smith. You'll get one row or mini row.
+
+00:47:51.000 --> 00:47:57.000
+Uh, if I write id, city, one row or mini row?
+
+00:47:57.000 --> 00:47:58.000
+One row.
+
+00:47:58.000 --> 00:48:02.000
+And if I read ID comma, city comma name, you'll get one row or mini row.
+
+00:48:02.000 --> 00:48:05.000
+One room.
+
+00:48:05.000 --> 00:48:07.000
+If I write ID with
+
+00:48:07.000 --> 00:48:15.000
+city karma, name gamma country in where class. You'll get one row or mini row.
+
+00:48:15.000 --> 00:48:16.000
+Uh, example, where id equal to 1?
+
+00:48:16.000 --> 00:48:18.000
+One
+
+00:48:18.000 --> 00:48:21.000
+city called Unear, name equal to John Smith,
+
+00:48:21.000 --> 00:48:24.000
+country call to USA, definitely get one row, right?
+
+00:48:24.000 --> 00:48:27.000
+Now, in all these places, guys…
+
+00:48:27.000 --> 00:48:30.000
+I'll be replacing ID with email.
+
+00:48:30.000 --> 00:48:33.000
+ID with email. Now, tell me…
+
+00:48:33.000 --> 00:48:36.000
+In the… this case also, you'll get one row or mini rho.
+
+00:48:36.000 --> 00:48:41.000
+this, this combination. You'll get one drawer or mini-row.
+
+00:48:41.000 --> 00:48:42.000
+One row.
+
+00:48:42.000 --> 00:48:43.000
+One brother, sir
+
+00:48:43.000 --> 00:48:48.000
+Okay, before that, I'll be writing ID,
+
+00:48:48.000 --> 00:48:49.000
+Sorry. IED…
+
+00:48:49.000 --> 00:48:52.000
+Uh… email?
+
+00:48:52.000 --> 00:48:56.000
+And a phone. Now, what about these three? If I write alone these columns…
+
+00:48:56.000 --> 00:49:00.000
+If I read alone, one second, guys, I'll be…
+
+00:49:00.000 --> 00:49:03.000
+Let me finish everything.
+
+00:49:03.000 --> 00:49:08.000
+The last one is phone, right? Phone with name?
+
+00:49:08.000 --> 00:49:14.000
+phone with city, phone with city, phones with city name and country. Now, tell me, guys,
+
+00:49:14.000 --> 00:49:21.000
+In this case, also, you get one row or mini row.
+
+00:49:21.000 --> 00:49:22.000
+One row, sir.
+
+00:49:22.000 --> 00:49:26.000
+Now, whatever possibilities, all I written,
+
+00:49:26.000 --> 00:49:29.000
+All are considered as super keys only.
+
+00:49:29.000 --> 00:49:32.000
+All our countries, you know, super keys only.
+
+00:49:32.000 --> 00:49:34.000
+I hope everyone clear what I mean by super key.
+
+00:49:34.000 --> 00:49:36.000
+All… all these combinations.
+
+00:49:36.000 --> 00:49:40.000
+It could be one column, or a combination of more than one column is contra Supercase.
+
+00:49:40.000 --> 00:49:43.000
+Can I get a quick thumbs up from everyone?
+
+00:49:43.000 --> 00:49:52.000
+What do I mean by super keys?
+
+00:49:52.000 --> 00:49:54.000
+Now, in supercase…
+
+00:49:54.000 --> 00:49:57.000
+Okay, now, now in supercase…
+
+00:49:57.000 --> 00:50:00.000
+I'll… I'm… I'm… I'm copying it.
+
+00:50:00.000 --> 00:50:02.000
+Okay, yeah. Guys, in super keys…
+
+00:50:02.000 --> 00:50:10.000
+These three are called as water.
+
+00:50:10.000 --> 00:50:11.000
+Hey, no man.
+
+00:50:11.000 --> 00:50:14.000
+Alternatives
+
+00:50:14.000 --> 00:50:15.000
+No?
+
+00:50:15.000 --> 00:50:17.000
+Columns
+
+00:50:17.000 --> 00:50:22.000
+All the… these three keys are called as what?
+
+00:50:22.000 --> 00:50:27.000
+Anjal, very simple.
+
+00:50:27.000 --> 00:50:28.000
+ID, email, phone…
+
+00:50:28.000 --> 00:50:30.000
+Candidate.
+
+00:50:30.000 --> 00:50:31.000
+10 receipt
+
+00:50:31.000 --> 00:50:33.000
+Ah, candidate key. Remove the candidate key.
+
+00:50:33.000 --> 00:50:35.000
+If you remove the candidate key,
+
+00:50:35.000 --> 00:50:38.000
+Remaining all are also keys.
+
+00:50:38.000 --> 00:50:40.000
+Right? But here, the difference is…
+
+00:50:40.000 --> 00:50:44.000
+we should use two columns, two or more than two.
+
+00:50:44.000 --> 00:50:46.000
+We should use two or more than two.
+
+00:50:46.000 --> 00:50:48.000
+We should use two or more than two.
+
+00:50:48.000 --> 00:50:53.000
+that keys are called as something, you know, composite keys.
+
+00:50:53.000 --> 00:50:58.000
+A composite key equal to formula. Formula. A composite key equal to…
+
+00:50:58.000 --> 00:51:01.000
+Super keys?
+
+00:51:01.000 --> 00:51:05.000
+Uh, minus standard case. Supercase minus candidate case.
+
+00:51:05.000 --> 00:51:08.000
+Uh, I hope evidently, what is composite keys also.
+
+00:51:08.000 --> 00:51:13.000
+I'll repeat, supercase can consist candidate keys also.
+
+00:51:13.000 --> 00:51:16.000
+Whereas composite key cannot have the candidate case.
+
+00:51:16.000 --> 00:51:18.000
+Am I clear?
+
+00:51:18.000 --> 00:51:21.000
+Am I clear?
+
+00:51:21.000 --> 00:51:25.000
+Composite means two. Just remember, composite means two, not one.
+
+00:51:25.000 --> 00:51:27.000
+it could be 1 also.
+
+00:51:27.000 --> 00:51:32.000
+Okay, yeah, let me go with the definition of the remaining two also, quickly.
+
+00:51:32.000 --> 00:51:37.000
+Okay, so yeah, I'll be discussing about next one. Uh, yeah, guys, this is what I was talking about.
+
+00:51:37.000 --> 00:51:45.000
+ID, email, phone, ID with combination name, ID with city, ID with country, email with name, email with city, email with country.
+
+00:51:45.000 --> 00:51:48.000
+I'll give you single only, right? So that's a super key.
+
+00:51:48.000 --> 00:51:50.000
+So, now read the definition.
+
+00:51:50.000 --> 00:51:54.000
+of a super key. A super key is a single key.
+
+00:51:54.000 --> 00:51:56.000
+Yeah, I'm talking about this.
+
+00:51:56.000 --> 00:52:00.000
+Our group of multiple cases, I'm talking about this.
+
+00:52:00.000 --> 00:52:02.000
+Okay, I'm talking about this.
+
+00:52:02.000 --> 00:52:06.000
+And use it to identify one role.
+
+00:52:06.000 --> 00:52:08.000
+user identity for one draw. Actually, Tuple is nothing but row only.
+
+00:52:08.000 --> 00:52:14.000
+A tuple. Tuple is another synonym for a row, don't get confused. Tuple.
+
+00:52:14.000 --> 00:52:15.000
+Taple or rho are the same.
+
+00:52:15.000 --> 00:52:20.000
+Okay, now if you see, a super key can contain redundant attributes.
+
+00:52:20.000 --> 00:52:26.000
+A super can keep consistent or redundant. Redundant means the ID repeated here, see? ID, ID, ID.
+
+00:52:26.000 --> 00:52:28.000
+Huh? Email, email, email, repeat it.
+
+00:52:28.000 --> 00:52:32.000
+Okay, it might not be important for identifying a row.
+
+00:52:32.000 --> 00:52:38.000
+And SuperKee is a superset of, uh, candidate keys, nothing but candidate keys is also part of the super keys.
+
+00:52:38.000 --> 00:52:42.000
+Okay, cello. This is, I think, everyone clear. And the last one…
+
+00:52:42.000 --> 00:52:44.000
+As you know, composite key, guys.
+
+00:52:44.000 --> 00:52:50.000
+So, I think… example is not there, but the example is, guys.
+
+00:52:50.000 --> 00:52:57.000
+Yeah, if you remove ID, email, phone number, remaining all, ID, name, ID city, ID country, all are composite key.
+
+00:52:57.000 --> 00:53:00.000
+Really, the definition one, so that you can understand.
+
+00:53:00.000 --> 00:53:04.000
+A composite key is a combination of…
+
+00:53:04.000 --> 00:53:05.000
+Two or more columns.
+
+00:53:05.000 --> 00:53:07.000
+Okay, not single.
+
+00:53:07.000 --> 00:53:10.000
+Where a super key can be a single, right?
+
+00:53:10.000 --> 00:53:15.000
+But a composite key is a combination of two or more columns used to identify a row uniquely.
+
+00:53:15.000 --> 00:53:18.000
+Unlike a single column primary key,
+
+00:53:18.000 --> 00:53:22.000
+Unlike… they're clearly mentioning, alright, one key is not considered as in a composite.
+
+00:53:22.000 --> 00:53:26.000
+So, a composite consists multiple columns working together,
+
+00:53:26.000 --> 00:53:31.000
+multiple columns working together to form in a unique identifier for a row.
+
+00:53:31.000 --> 00:53:39.000
+Hope everyone have a crystal clear context on composite trees.
+
+00:53:39.000 --> 00:53:41.000
+Guys, clear?
+
+00:53:41.000 --> 00:53:44.000
+So, let me, uh…
+
+00:53:44.000 --> 00:53:49.000
+Yeah, let me take you this table.
+
+00:53:49.000 --> 00:53:53.000
+Yeah, or let's take, you know…
+
+00:53:53.000 --> 00:53:58.000
+Select start from…
+
+00:53:58.000 --> 00:54:04.000
+embrace.
+
+00:54:04.000 --> 00:54:07.000
+Let's go with Employee. Guys, tell me now.
+
+00:54:07.000 --> 00:54:12.000
+What is the primary case here? What is primary key?
+
+00:54:12.000 --> 00:54:14.000
+Come on!
+
+00:54:14.000 --> 00:54:18.000
+Or is primary key in this table?
+
+00:54:18.000 --> 00:54:20.000
+Nice. It's a pique.
+
+00:54:20.000 --> 00:54:26.000
+And what is alternate key?
+
+00:54:26.000 --> 00:54:28.000
+Mail ID
+
+00:54:28.000 --> 00:54:31.000
+Yeah, it's an AK, alternate key.
+
+00:54:31.000 --> 00:54:45.000
+And what are the candidate key?
+
+00:54:45.000 --> 00:54:46.000
+You know, zeridian mediation
+
+00:54:46.000 --> 00:54:51.000
+Man, ah, both, both, both collectively, we call it as a candidate key.
+
+00:54:51.000 --> 00:54:54.000
+Okay, now let's talk about a super key.
+
+00:54:54.000 --> 00:54:56.000
+Tell me, guys, what are the super keys?
+
+00:54:56.000 --> 00:55:00.000
+We can tell so many supercase.
+
+00:55:00.000 --> 00:55:02.000
+User ID, name, user ID, user ID
+
+00:55:02.000 --> 00:55:03.000
+User ID alone, mail ID alone,
+
+00:55:03.000 --> 00:55:05.000
+Hey Sam
+
+00:55:05.000 --> 00:55:12.000
+And user ID with name, user ID with age, user ID with salary, user ID with department, user ID with city.
+
+00:55:12.000 --> 00:55:16.000
+Similarly, mail ID with name, mail ID with age, mail ID with salary…
+
+00:55:16.000 --> 00:55:19.000
+Hahala Supercase, correct?
+
+00:55:19.000 --> 00:55:21.000
+All are, you know, super keys only.
+
+00:55:21.000 --> 00:55:23.000
+So, in SuperKey,
+
+00:55:23.000 --> 00:55:37.000
+And the last one is composite key. What do you mean by composite K?
+
+00:55:37.000 --> 00:55:39.000
+combination of columns
+
+00:55:39.000 --> 00:55:41.000
+No, yeah, correct, but you can simply say, in supercase, if we remove the candidate keys, yeah,
+
+00:55:41.000 --> 00:55:44.000
+combination of the riding and
+
+00:55:44.000 --> 00:55:48.000
+If you remove the candidate case, the remaining cases are contract. Composite means…
+
+00:55:48.000 --> 00:55:54.000
+But, uh, there should be more than one column should be associated to form a row uniquely, okay?
+
+00:55:54.000 --> 00:56:04.000
+So, guys, I'll be sending these two PDFs to you. Uh, I think these notes are clister to clear, everyone. Rank functions and keys.
+
+00:56:04.000 --> 00:56:09.000
+Um, it is a key, uh, rank function yesterday only have shown you. Also, some markdown notes is there.
+
+00:56:09.000 --> 00:56:11.000
+If you want to go with, yeah, you can go with.
+
+00:56:11.000 --> 00:56:15.000
+Yeah, let's… you can see this is a yard diagram I'm talking about the notes.
+
+00:56:15.000 --> 00:56:18.000
+Go to the preview mode once.
+
+00:56:18.000 --> 00:56:22.000
+Yeah, guys, this, you know, entity relationship diagram.
+
+00:56:22.000 --> 00:56:24.000
+And YER diagrams are important.
+
+00:56:24.000 --> 00:56:28.000
+So, you'll definitely understand the database structure easily.
+
+00:56:28.000 --> 00:56:34.000
+Okay, and you can design the database before creating the table itself, and you can see the visualization of table relationship.
+
+00:56:34.000 --> 00:56:36.000
+And you can avoid the duplication.
+
+00:56:36.000 --> 00:56:41.000
+So tomorrow, I'll go with this, with the debugger, I'll show you how ER diagrams will be formed.
+
+00:56:41.000 --> 00:56:43.000
+And that three relations, 1 to 1.
+
+00:56:43.000 --> 00:56:45.000
+Hmm? Person to passport.
+
+00:56:45.000 --> 00:56:52.000
+One-to-one, right? Next, one too many. Customers and have many orders.
+
+00:56:52.000 --> 00:56:55.000
+Many to one, yeah. I think I've already given these examples, student with courses.
+
+00:56:55.000 --> 00:56:58.000
+Okay, yeah, I think, yeah, just to go through it,
+
+00:56:58.000 --> 00:57:00.000
+Yeah, guys, just to go through it, okay?
+
+00:57:00.000 --> 00:57:02.000
+You'll get some knowledge, I'm sure.
+
+00:57:02.000 --> 00:57:09.000
+And tomorrow, guys, I'll go with, you know, the very important topic, uh… your normal forms.
+
+00:57:09.000 --> 00:57:13.000
+Before that, I'll spend some time for, you know, debugger also.
+
+00:57:13.000 --> 00:57:21.000
+That's all for today, guys. Bye, everyone.
+

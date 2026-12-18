@@ -1,0 +1,71 @@
+
+create command syntax:
+======================
+
+create table <table_name>
+(
+	Column1Name Datatype(size)	Constraint1 Constraint2..,
+	Column2Name Datatype(size)	Constraint1 Constraint2..,
+	...	
+);
+
+
+insert command syntax:
+======================
+	- It is a DML command 
+	- Used to create rows inside table
+	
+syntax1:
+
+	insert into  <table_name>(column1name,column2name,...)  values (value1,value2,....);
+	
+	
+Working with dates:
+==================
+
+DATE   		->   YYYY-MM-DD
+DATETIME    ->   YYYY-MM-DD HH:MM:SS
+TIMESTAMP	->   YYYY-MM-DD HH:MM:SS 
+
+Scenario:
+
+tablename	:	aadharusers
+column name :	id , uuid , name, dob , created_at , updated_at , created_by, updated_by
+
+
+Create Query:
+
+	create table aadharusers 
+	(
+		id			INT 		PRIMARY KEY AUTO_INCREMENT,
+		uuid 		INT 		UNIQUE NOT NULL,
+		name 		VARCHAR(20) NOT NULL,
+		dob 		DATE  		NOT NULL,
+		created_at  TIMESTAMP	DEFAULT CURRENT_TIMESTAMP,
+		updated_at  TIMESTAMP	DEFAULT CURRENT_TIMESTAMP,
+		created_by	VARCHAR(20) DEFAULT 'SYSTEM',
+		updated_by  VARCHAR(20) DEFAULT 'SYSTEM'
+	);
+
+Insert Query:
+
+	insert into aadharusers(uuid,name,dob) values(1001,'Farana','2000-02-12');
+	insert into aadharusers(uuid,name,dob) values(1002,'Gopika','2002-05-16');
+	
+	commit;
+	
+	select * from aadharusers;
+
+
+Working with Insert Command all syntaxes:
+=========================================
+
+Table : books (isbn, name,price)
+
+Create table books(isbn varchar(10) primary key, name varchar(10) not null,price float not null check(price>0));
+
+syntax1:
+	insert into books (name,isbn,price) values ('Cpp','isbn2',450);
+
+syntax2:
+	insert into books values ('isbn1','C',500);

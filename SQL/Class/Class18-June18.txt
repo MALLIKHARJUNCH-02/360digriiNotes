@@ -1,0 +1,39 @@
+SQL:
+
+	DDL  - Drop Rename Create Alter Truncate
+	DML  - Update Delete Insert
+	DCL	 - Grant Revoke
+	DQL  - Select
+	TCL  - Savepoint Rollback Commit
+
+-------------------------------------------------------
+TCL commands:
++++++++++++++
+
+	Commit  	-> Permanant Save 
+		commit;
+		
+	Savepoint 	-> Create pointer/checkpoint so that using Rollback we can come back to point 
+		savepoint savepointname;
+		
+	Rollback    -> Go to previous Savepoint
+		rollback to savepointname;
+		
+-------------------------------------------------------
+Transaction:	
+
+	A Transaction is a unit of work where application communicating with database, example
+
+	User Operations										Database Call / Query						
+	
+	Added 3 items into Bigbasket Cart					INSERT INTO carts ..
+	Updating items quanities from Bigbasket Cart		UPDATE carts SET ...
+	Deleting items from Bigbasket Cart					DELETE from carts ...
+	
+Every Transaction should satisfy the ACID properties.
+	
+ACID Properties:
+
+	A   - Q1
+	B   - Q2
+-------------------------------------------------------

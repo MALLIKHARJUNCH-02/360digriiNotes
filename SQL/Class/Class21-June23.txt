@@ -1,0 +1,132 @@
+=====================================================================
+What is SQL/PSM?
+=====================================================================
+
+Answer:
+SQL/PSM (Persistent Stored Modules) is the SQL standard for writing procedural programs inside the database. In MySQL, features such as Stored Procedures, Functions, Triggers, Variables, Loops, Cursors, and Exception Handling are implemented using SQL/PSM concepts.
+
+Simple Rule to Remember
+Oracle → PL/SQL
+MySQL → SQL/PSM
+
+=====================================================================
+SQL Drawbacks:
+	SQL cannot support variable declaration and control statements
+	SQL cannot multiple queries at a time
+	SQL cannot support query re-usability
+	SQL cannot handle exceptions
+	
+PSM Adv:
+
+	1.Procedures
+	2.Functions
+	3.Triggers
+	4.Cursors
+=====================================================================
+	SQL cannot handle exceptions
+=====================================================================
+* Table students has only 3 rows
+* You are trying to fetch row number 100
+* That means no row exists
+
+This situation is handled using the `NOT FOUND` handler in MySQL.
+
+---
+
+# Example Scenario
+
+CREATE TABLE students( 
+id INT, 
+name VARCHAR(50), 
+marks INT 
+);
+INSERT INTO students VALUES(1,'Ram',80); 
+INSERT INTO students VALUES(2,'Sam',90); 
+INSERT INTO students VALUES(3,'Ravi',70);
+
+DELIMITER //
+CREATE PROCEDURE getRow()
+BEGIN
+    DECLARE student_id INT;
+    DECLARE student_name VARCHAR(50);
+    DECLARE EXIT HANDLER FOR NOT FOUND
+    BEGIN
+        SELECT 'Row does not exist';
+    END;
+    SELECT id, name  INTO student_id, student_name  FROM students  where id=40;
+    SELECT student_id, student_name;
+END //
+DELIMITER ;
+
+CALL getRow();
+
+##############################
+FUNCTION Example
+##############################
+
+DELIMITER //
+CREATE FUNCTION getCountOfStudent()
+RETURNS INT
+DETERMINISTIC
+BEGIN
+DECLARE c INT;
+select count(*) into c from students;
+RETURN c;
+END //
+DELIMITER ;
+
+SELECT getCountOfStudent();
+
+
+##############################
+What is a Cursor in MySQL?
+##############################
+
+A cursor is a database object used to process query results row by row.
+
+Normally, SQL works with all rows at once (set-based).
+But sometimes you need to handle one row at a time, especially inside stored procedures.
+
+ That is when cursors are used.
+
+Think of a cursor like a pointer that moves through each row of a query result.
+
+
+Example Cursor: Convert Name to Uppercase
+
+DELIMITER //
+
+CREATE PROCEDURE SHOW_UPPER_NAMES()
+BEGIN
+
+DECLARE DONE INT DEFAULT 0;
+DECLARE V_ID INT;
+DECLARE V_NAME VARCHAR(50);
+DECLARE V_MARKS INT;
+
+DECLARE CUR1 CURSOR FOR
+SELECT ID, NAME, MARKS FROM STUDENTS;
+
+DECLARE CONTINUE HANDLER FOR NOT FOUND SET DONE = 1;
+
+OPEN CUR1;
+
+READ_LOOP: LOOP
+
+FETCH CUR1 INTO V_ID, V_NAME, V_MARKS;
+
+IF DONE THEN
+LEAVE READ_LOOP;
+END IF;
+
+SELECT V_ID, UPPER(V_NAME) AS NAME, V_MARKS;
+
+END LOOP;
+
+CLOSE CUR1;
+
+END //
+
+DELIMITER ;
+
+CALL SHOW_UPPER_NAMES();

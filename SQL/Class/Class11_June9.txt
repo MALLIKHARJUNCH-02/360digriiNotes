@@ -1,0 +1,134 @@
+
+CLAUSE1 - WHERE:
+---------------- 
+Used to filter the rows based on condition.
+To prepare condition below operators are should aware.
+
+1.Relational Operators ( <,>,<=,>= , != , <> , =)
+2.Logical Operators    ( and, or , not)
+3.Special Operators    (in,not in,is null,is not null,between, not between,like, not like)
+
+WHERE clause with LIKE and NOT LIKE:
+====================================
+R1: Show all products starts with Mo word:
+
+SELECT *
+FROM products
+WHERE ProductName LIKE 'Mo%';
+
+R2: Show all products ends with r letter:
+
+SELECT *
+FROM products
+WHERE ProductName LIKE '%r';
+
+R3: Show all products whose product does not  have
+r letter any where:
+
+SELECT *
+FROM products
+WHERE ProductName NOT LIKE '%r%';
+
+CLAUSE2 - GROUP BY:
+-------------------
+Used to group the rows based on common column value.
+
+
+SELECT 	AGGRIGATE_FUNCTION(), columnlist
+FROM 	tablename
+[GROUP BY <columnname> ]; 
+
+Ref Table1 is Products:
+
+R1: Show all products color wise count.
+Output:
+	Color	Count
+	
+	Black	4
+	White	1
+	Blue	1
+	Red	1
+	Silver	1
+
+
+Query:
+	SELECT color,count(color)
+	FROM  products
+	WHERE color is NOT NULL
+	GROUP BY color;
+
+R2: Show all products Category wise count.
+Output:
+	Category	Count
+	
+	Electronics	4
+	Accessories	3
+	Audio		2
+	Wearables	1
+
+Query:
+	SELECT Category,count(Category)
+	FROM products
+	GROUP BY Category;
+
+R3: Show all products Category wise count whose count is 3 above 3
+Output:
+	Category	Count
+	
+	Electronics	4
+	Accessories	3
+
+Query:
+	SELECT Category,count(Category)
+	FROM products
+	GROUP BY Category
+	HAVING count(Category) >= 3;
+
+R4: Show all products color wise count whose count is above 2.
+Output:
+	Color	Count
+	
+	Black	4
+
+Query:
+	SELECT	Color,count(Color)
+	FROM    products
+	WHERE Color IS NOT NULL
+	GROUP BY Color
+	HAVING count(Color) > 2;
+	
+
+Ref Table2 is Employee:
+
+Requirement1 : Show Gender wise count
+Requirement2 : Show City wise count
+Requirement3 : Show Dept wise count
+SELECT dept,count(dept)
+FROM employee
+GROUP by dept;
+Requirement4 : Show Dept wise Sum of salaries
+SELECT dept,sum(salary)
+FROM employee
+GROUP by dept;
+Requirement5 : Show Dept wise Lowest Salary
+SELECT dept,min(salary)
+FROM employee
+GROUP by dept;
+Requirement6 : Show Dept wise Highest Salary
+SELECT dept,max(salary)
+FROM employee
+GROUP by dept;
+Requirement7 : Show Dept wise Average Salary
+SELECT dept,avg(salary)
+FROM employee
+GROUP by dept;
+
+Requirement8 : Show Dept wise Average Salary whose average salary is below 50K
+
+SELECT dept,avg(salary)
+FROM employee
+GROUP by dept
+HAVING avg(salary) < 50000;
+
+
+

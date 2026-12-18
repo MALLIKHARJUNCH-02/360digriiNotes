@@ -1,0 +1,112 @@
+
+CLAUSE1 - WHERE:
+---------------- 
+Used to filter the rows based on condition.
+To prepare condition below operators are should aware.
+
+1.Relational Operators ( <,>,<=,>= , != , <> , =)
+2.Logical Operators    ( and, or , not)
+3.Special Operators    (in,not in,is null,is not null,between, 
+			not between,like, not like)
+
+
+
+///////////////////////////////////////////////////////////
+				TASK DETAILS
+///////////////////////////////////////////////////////////
+
+drop table employee;
+CREATE TABLE employee
+  (
+     name   VARCHAR(10) NOT NULL,
+     age    INT NOT NULL CHECK(age>0 AND age<100),
+     salary INT NOT NULL CHECK(salary>0),
+     dept   VARCHAR(10) NOT NULL,
+     city   VARCHAR(10) NOT NULL,
+     userid VARCHAR(15) PRIMARY KEY,
+     pswd   VARCHAR(10) NOT NULL,
+     mailid VARCHAR(30) NOT NULL UNIQUE,
+	 gender VARCHAR(6) NOT NULL
+  ); 
+insert into employee values('L Ajay',31,24000,'cse','hyd','ajay','qwerty','ajay@gmail.com','male');
+insert into employee values('K Depak',33,56000,'eee','pune','depak','12345','depak@gmail.com','male');
+insert into employee values('H Venu',28,44000,'cse','hyd','venu','vn55','venu1@gmail.com','male');
+insert into employee values('D Sanjay',36,50000,'ece','chennai','sanju','uh1190','sanjay@gmail.com','male');
+insert into employee values('T Vijaya',41,78000,'eee','pune','vijaya','vj7711','vijju@gmail.com','female');
+insert into employee values('L Siri',29,44000,'ece','pune','siri','siri11','siri@gmail.com','female');
+insert into employee values('S Zuned',31,26000,'cse','hyd','zuned','zunnu768','zuned@gmail.com','male');
+insert into employee values('M Saziya',26,34000,'cse','hyd','sazia','guru','sazia@gmail.com','female');
+insert into employee values('M Rohith',26,50000,'ece','chennai','rohit','rohit11','rohit@gmail.com','male');
+insert into employee values('P Vedha',31,88000,'cse','hyd','vedha','guessit','vedha@gmail.com','female');
+commit;
+select * from employee;
+
+========================================================================================
+
+TASK4.1:
+
+Requirement: Show all employees names   (Reading one column value)
+Requirement: Show all employees mailid	(Reading one column value)
+Requirement: Show all employees userid and pswd (Reading more than one column values)
+Requirement: Show all employees userid,salary and dept(Reading more than one column values)
+Requirement: Show all employee details
+
+
+Working aggrigate function in SQL:
+==================================
+
+1.max(columnname)			:  Return maximum value in all rows 
+2.min(columnname)			:  Return minimum value in all rows 
+3.sum(columnname)			:  Return sum of all values in all rows 
+4.avg(columnname)			:  Return average of all values in all rows 
+5.count(columnname)			:  Return number of rows
+
+TASK4.2:
+
+Requirement1: Show highest salary in employees table
+Requirement2: Show lowest salary in employees table
+Requirement3: Show sum of all salares in employees table
+Requirement4: Show average of all salares in employees table
+Requirement5: Show number of rows in employees table
+Requirement6: Show eldest employee age in employees table
+Requirement7: Show younger employee age in employees table
+
+
+Working with Relational operators(<,>,<=,>=,!=,<>,=) in SQL:
+========================================================
+
+TASK4.3:
+
+Requirement1:Show name and age of all employees,  whose salary is below 40000
+Requirement2:Show name,email of employees, whose salary is above 40000
+Requirement3:Show all employees details whose salary is 50000 and above
+Requirement4:Show all employees details whose salary is 50000 and below
+Requirement5:Show all employees details whose salary is 50000 
+Requirement6:Show all employees details whose salary is other than 50000 
+Requirement7:Show all employees details whose belongs to hyd city
+Requirement8:Show all employees details whose belongs to eee department
+Requirement9:Show all employees details whose belongs to pune city 
+Requirement10:Show all employees details whose belongs to chennai  city
+Requirement11:Show all employees details whose belongs to cse department 
+Requirement12:Show sanjay details 
+
+
+Working with Logical operators(and,or,not) in SQL:
+========================================================
+
+TASK4.4:
+	
+	Show all employees details whose belongs to hyd and age is below 30
+	Show all employees details whose salares in between 40k and 50k
+	Show all employees details whose belongs to cse dept and salares in between 40k and 50k
+	Show all male employees details whose belongs to cse dept 
+	Show all female employees details whose belongs to hyd
+	Show all hyd employees details whose salary is 50k
+	Show all non hyd employees details 
+	Show all non hyd employees details whose salary is 50k
+	Show all hyd employees details
+	Show all hyd,pune employees details
+	Show all hyd,pune,chennai employees details
+	Show all non hyd,pune,chennai employees details
+	Show all non cse,eee dept employees details
+	Show all male employees details

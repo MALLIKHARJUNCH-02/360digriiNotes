@@ -1,0 +1,15 @@
+
+Write a query to display all employees who have a salary lesser than the average salary of employees in their respective departments.
+
+
+select * from employees e1 where salary <
+(
+	select avg(salary) from employees e2 where e1.dept = e2.dept
+);
+
+Result:
+
+103	Charlie	IT	70000	Hyderabad
+104	David	IT	72000	Chennai
+106	Frank	Finance	58000	Delhi
+=======================================================

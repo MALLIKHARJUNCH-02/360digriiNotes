@@ -1,0 +1,64 @@
+Stored Procedure vs Function vs Trigger:
+========================================
+
+Stored Procedure:
+*****************
+A reusable SQL program executed using CALL.
+Used for business logic and complex database operations.
+
+DELIMITER $$
+
+CREATE PROCEDURE procedure_name(
+    [IN parameter_name datatype]
+)
+BEGIN
+    -- SQL Statements
+END$$
+
+DELIMITER ;
+
+=======================================================================================
+
+Function:
+********
+
+Similar to a procedure but must return a single value.
+Can be used inside SQL statements such as SELECT, WHERE, and ORDER BY.
+
+DELIMITER $$
+
+CREATE FUNCTION function_name(
+    parameter_name datatype
+)
+RETURNS datatype
+DETERMINISTIC
+BEGIN
+    RETURN value;
+END$$
+
+DELIMITER ;
+
+
+=======================================================================================
+
+Trigger:
+*********
+
+Executes automatically when INSERT, UPDATE, or DELETE occurs.
+Used for auditing, validation, and automation.
+
+DELIMITER $$
+
+CREATE TRIGGER trigger_name
+{BEFORE | AFTER}
+{INSERT | UPDATE | DELETE}
+ON table_name
+FOR EACH ROW
+BEGIN
+    -- SQL Statements
+END$$
+
+DELIMITER ;
+
+
+=======================================================================================

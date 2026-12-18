@@ -1,0 +1,137 @@
+	
+MySQL Constraints:
+
+- NOT NULL → No empty values
+- UNIQUE → No duplicates
+- PRIMARY KEY → Unique + Not Null
+- CHECK → Must satisfy condition
+- DEFAULT → Pre-filled value if none given
+- FOREIGN KEY → Links tables together
+- AUTO_INCREMENT → Auto-numbering for rows
+
+
+
+## 1. NOT NULL
+- Ensures a column cannot have empty values.
+- Example:  
+  
+  CREATE TABLE Students (
+    id INT NOT NULL,
+    name VARCHAR(50) NOT NULL
+  );
+  
+  → You must always provide `id` and `name`.
+
+---
+
+## 2. UNIQUE
+- Ensures all values in a column are different (no duplicates).
+- Example:  
+  
+  CREATE TABLE Users (
+    email VARCHAR(100) UNIQUE
+  );
+  
+  → No two users can have the same email.
+
+---
+
+## 3. PRIMARY KEY
+- A combination of NOT NULL + UNIQUE.  
+- Identifies each row uniquely in a table.
+- Example:  
+  
+  CREATE TABLE Employees (
+    emp_id INT PRIMARY KEY,
+    emp_name VARCHAR(50)
+  );
+  
+  → Each employee has a unique `emp_id`.
+
+---
+
+## 4. CHECK
+- Adds a condition to restrict values in a column.
+- Example:  
+  
+  CREATE TABLE Products (
+    price INT CHECK (price > 0)
+  );
+  
+  → Price must always be greater than 0.
+
+---
+
+## 5. DEFAULT
+- Provides a default value if none is given.
+- Example:  
+  
+  CREATE TABLE Orders (
+    status VARCHAR(20) DEFAULT 'Pending'
+  );
+  
+  → If you don’t specify `status`, it will be `'Pending'`.
+
+---
+
+## 6. FOREIGN KEY
+- Links one table to another.  
+- Ensures referential integrity (values must exist in the parent table).
+- Example:  
+  
+  CREATE TABLE Orders (
+    order_id INT PRIMARY KEY,
+    customer_id INT,
+    FOREIGN KEY (customer_id) REFERENCES Customers(id)
+  );
+  
+  → `customer_id` must match an existing `id` in `Customers`.
+
+---
+
+## 7. AUTO_INCREMENT
+- Automatically increases the value of a column (usually for IDs).
+- Example:  
+  
+  CREATE TABLE Students (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    name VARCHAR(50)
+  );
+  
+  → First student gets `id=1`, next `id=2`, and so on.
+
+---
+
+ 
+Think of a database table like a classroom register:
+
+- NOT NULL → Every student must have a name.  
+- UNIQUE → No two students can have the same roll number.  
+- PRIMARY KEY → Roll number uniquely identifies each student.  
+- CHECK → Age must be above 5.  
+- DEFAULT → If no grade is given, assume "Pending".  
+- FOREIGN KEY → Student belongs to a valid class.  
+- AUTO_INCREMENT → Roll numbers are automatically assigned in order.
+
+==========================================================================
+
+
+create command syntax:
+======================
+
+create table <table_name>
+(
+	Column1Name Datatype(size)	Constraint1 Constraint2..,
+	Column2Name Datatype(size)	Constraint1 Constraint2..,
+	...	
+);
+
+
+insert command syntax:
+======================
+	- It is a DML command 
+	- Used to create rows inside table
+	
+syntax:
+
+	insert into  <table_name>(column1name,column2name,...)  values (value1,value2,....);

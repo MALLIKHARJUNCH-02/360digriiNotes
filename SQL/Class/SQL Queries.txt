@@ -1,0 +1,590 @@
+====================================================
+2nd June
+====================================================
+courses:
+	id	name	fee
+trainees:
+	name	passport   rollnumber phone  country   per	courseid
+====================================================
+Create command:
+	
+syntax:
+	create	table	<table_name> 
+	(  
+		column1name  datatype(size) constraint1 constraint2 ..., 
+		column2name  datatype(size) constraint1 constraint2 ..., 
+				  
+	);
+
+Insert command: used to create rows inside the table
+
+syntax:
+	insert into <tablename> (column1name,column2name,....) values (value1,value2,....);
+
+example1:
+	CREATE TABLE courses
+             (
+                          id   INT PRIMARY KEY auto_increment,
+                          name VARCHAR(6) NOT NULL UNIQUE,
+                          fee FLOAT NOT NULL check(fee>0   AND fee<100000)
+             );
+	insert into courses (name,fee) values ('Java',40000);
+	insert into courses (name,fee) values ('Python',50000);
+	insert into courses (name,fee) values ('DevOps',40000);
+	commit;
+	select * from courses;
+example2:
+	CREATE TABLE trainees
+             (
+                          name       VARCHAR(10) NOT NULL,
+                          passport   VARCHAR(10) UNIQUE,
+                          rollnumber INT PRIMARY KEY,
+                          phone      INT(10) NOT NULL UNIQUE,
+                          country    VARCHAR(10) DEFAULT 'india',
+                          per FLOAT NOT NULL check(per>0 AND per<100),
+                          courseid INT,
+			  FOREIGN KEY(courseid) REFERENCES courses(id)
+             );
+	insert into trainees(name,passport,rollnumber,phone,per,courseid) values('ajay','ps01',501,98491,78.89,1); 
+	insert into trainees(name,passport,rollnumber,phone,country,per,courseid) values('juned','ps02',502,98492,'pak',68.89,2); 
+	insert into trainees(name,passport,rollnumber,phone,per,courseid) values('vedha','ps03',503,98493,88.99,1); 
+	commit;
+	select * from trainees;
+	
+	
+====================================================
+3rd June
+====================================================
+
+1) Validating Constraints:
+
+Checking UNIQUE :
+********************
+insert into courses (name,fee) values ('DevOps',40000);
+
+ERROR 1062 (23000): Duplicate entry 'DevOps' for key 'courses.name'
+
+Checking NOT NULL :
+********************
+insert into courses (name,fee) values (null,40000);
+
+ERROR 1048 (23000): Column 'name' cannot be null
+
+Checking CHECK :
+********************
+insert into courses (name,fee) values ('Kotlin',-25000);
+
+ERROR 3819 (HY000): Check constraint 'courses_chk_1' is violated.
+
+Checking PRIMARY KEY :
+********************
+insert into trainees(name,passport,rollnumber,phone,per,courseid) values('uday','ps04',503,98494,88.99,1);
+
+ERROR 1062 (23000): Duplicate entry '503' for key 'trainees.PRIMARY'
+
+Checking FOREIGN KEY :
+********************
+insert into trainees(name,passport,rollnumber,phone,per,courseid) values('uday','ps04',504,98494,88.99,10);
+
+ERROR 1452 (23000): Cannot add or update a child row: a foreign key constraint fails (`batch21`.`trainees`, CONSTRAINT `trainees_ibfk_1` FOREIGN KEY (`courseid`) REFERENCES `courses` (`id`))
+
+====================================================
+
+2)Working with Dates : Versioning / Auditing
+
+====================================================
+
+When you create a row in a table 
+
+	At what time row gets created 
+	At what time row gets updated 
+	Who created that row 	
+	Who updated that row 		
+	
+Table Name : aadharusers
+			
+	Columns			Datatype		Constraint 
+	
+	name 			varchar			NOT NULL 
+	uuid			int 			PRIMARY KEY
+	pob				varchar			NOT NULL 
+	dob				DATE 			NOT NULL 
+	
+	created_at 		TIMESTAMP		DEFAULT CURRENT_TIMESTAMP	
+	updated_at 		TIMESTAMP		DEFAULT CURRENT_TIMESTAMP	
+	created_by 		varchar			DEFAULT 'system'
+	updated_by		varchar			DEFAULT 'system'
+	
+Create Query:
+
+create table aadharusers (
+  name varchar(10) NOT NULL, 
+  uuid int(12) PRIMARY KEY, 
+  pob varchar(10) NOT NULL, 
+  dob date NOT NULL, 
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP, 
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP, 
+  created_by varchar(10) DEFAULT 'system', 
+  updated_by varchar(10) DEFAULT 'system'
+);
+
+Insert Query:
+
+insert into aadharusers (name,uuid,pob,dob) values ('aditya',1123,'hyd','2000-05-04');
+
+select * from aadharusers;
++--------+------+-----+------------+---------------------+---------------------+------------+------------+
+| name   | uuid | pob | dob        | created_at          | updated_at          | created_by | updated_by |
++--------+------+-----+------------+---------------------+---------------------+------------+------------+
+| aditya | 1123 | hyd | 2000-05-04 | 2026-06-03 18:41:03 | 2026-06-03 18:41:03 | system     | system     |
++--------+------+-----+------------+---------------------+---------------------+------------+------------+
+1 row in set (0.00 sec)
+
+UPDATE OPERATION:
+
+UPDATE aadharusers set pob='sec',updated_at=CURRENT_TIMESTAMP,updated_by='sys' where uuid = 1123;
+
+select * from aadharusers;
++--------+------+-----+------------+---------------------+---------------------+------------+------------+
+| name   | uuid | pob | dob        | created_at          | updated_at          | created_by | updated_by |
++--------+------+-----+------------+---------------------+---------------------+------------+------------+
+| aditya | 1123 | sec | 2000-05-04 | 2026-06-03 18:41:03 | 2026-06-03 18:44:03 | system     | sys        |
++--------+------+-----+------------+---------------------+---------------------+------------+------------+
+1 row in set (0.00 sec)
+
+
+========================================================
+To apply Versioning for old tables:
+
+Step1: Delete Table (First delete Child and then delete Parent) from DB 
+
+Command: DROP TABLE <TABLE_NAME>;
+	
+Step2: Re-Create your all 8 tables by adding 4 extra columns 
+
+Step3: Insert few rows 
+
+Step4: Validating Versioning is applying or not
+========================================================
+4th June :
+========================================================
+ysql> select * from books;
++-------+--------+-------+
+| isbn  | name   | price |
++-------+--------+-------+
+| isbn1 | C      |   500 |
+| isbn2 | Cpp    |   450 |
+| isbn3 | Java   |   100 |
+| isbn4 | Python |   200 |
+| isbn5 | Kotlin |   150 |
++-------+--------+-------+
+5 rows in set (0.00 sec)
+
+mysql> TRUNCATE TABLE books;
+Query OK, 0 rows affected (0.06 sec)
+
+mysql> select * from books;
+Empty set (0.00 sec)
+
+mysql> show tables;
++-------------------+
+| Tables_in_batch21 |
++-------------------+
+| aadharusers       |
+| books             |
+| courses           |
+| trainees          |
++-------------------+
+4 rows in set (0.00 sec)
+
+mysql> DROP TABLE books;
+Query OK, 0 rows affected (0.02 sec)
+
+mysql> show tables;
++-------------------+
+| Tables_in_batch21 |
++-------------------+
+| aadharusers       |
+| courses           |
+| trainees          |
++-------------------+
+3 rows in set (0.01 sec)
+
+mysql> select * from books;
++-------+--------+-------+
+| isbn  | name   | price |
++-------+--------+-------+
+| isbn1 | C      |   500 |
+| isbn2 | Cpp    |   450 |
+| isbn3 | Java   |   100 |
+| isbn4 | Python |   200 |
+| isbn5 | Kotlin |   150 |
++-------+--------+-------+
+5 rows in set (0.00 sec)
+
+mysql> DELETE FROM books WHERE name = 'Kotlin';
+Query OK, 1 row affected (0.01 sec)
+
+mysql> DELETE FROM books WHERE isbn = 'isbn1';
+Query OK, 1 row affected (0.01 sec)
+
+mysql> select * from books;
++-------+--------+-------+
+| isbn  | name   | price |
++-------+--------+-------+
+| isbn2 | Cpp    |   450 |
+| isbn3 | Java   |   100 |
+| isbn4 | Python |   200 |
++-------+--------+-------+
+3 rows in set (0.00 sec)
+
+mysql> delete from books where price < 300;
+Query OK, 2 rows affected (0.01 sec)
+
+mysql> select * from books;
++-------+------+-------+
+| isbn  | name | price |
++-------+------+-------+
+| isbn2 | Cpp  |   450 |
++-------+------+-------+
+
+
+
+ALTER	-> Modify Metadata/Columns in a table
+
+	- ADD new columns
+	- DROP an existing columns
+	- RENAME an existing column
+	- MODIDY an existing column size,constraint
+
+Syntax:
+	ALTER TABLE <table_name> ADD/DROP/RENAME/MODIFY column info;
+
+Example:
+
+Table Name : flights 
+Columns    : id,num,name,capacity
+
+Requirement1: ADD  created_at,updated_at columns
+Requirement2: DROP capacity column
+Requirement3: RENAME num to flight_number
+Requirement4: MODIFY unique constraint to "name" column and increase size to 50
+
+create table flights(id int primary key auto_increment,num varchar(6) not null,name varchar(6) not null,capacity int not null);
+
+ALTER TABLE flights ADD (created_at timestamp default current_timestamp,modified_at timestamp default current_timestamp);
+ALTER TABLE flights DROP capacity;
+ALTER TABLE flights RENAME column num to flight_number;
+ALTER TABLE flights MODIFY column name varchar(50) unique;
+
+================================================================================================================
+5th June:
+================================================================================================================
+
+
+Reference Table: pp_users
+columns        : id,phonenumber,amount,created_at,updated_at
+
+create table pp_users
+(
+	id INT primary key auto_increment,
+	phonenumber INT NOT NULL UNIQUE,
+	amount float not null check(amount>0),
+	created_at timestamp default current_timestamp,
+	modified_at timestamp default current_timestamp
+);
+
+insert into pp_users(phonenumber,amount) values(98491,45000); 
+insert into pp_users(phonenumber,amount) values(98492,55000); 
+insert into pp_users(phonenumber,amount) values(98493,20000); 
+
+
+mysql> select * from pp_users;
++----+-------------+--------+---------------------+---------------------+
+| id | phonenumber | amount | created_at          | modified_at         |
++----+-------------+--------+---------------------+---------------------+
+|  1 |       98491 |  45000 | 2026-06-05 18:36:26 | 2026-06-05 18:36:26 |
+|  2 |       98492 |  55000 | 2026-06-05 18:36:26 | 2026-06-05 18:36:26 |
+|  3 |       98493 |  20000 | 2026-06-05 18:36:27 | 2026-06-05 18:36:27 |
++----+-------------+--------+---------------------+---------------------+
+
+
+Requirement1: Modify python book price to 300
+
+Query: 
+	UPDATE	books
+	SET 	price = 300
+	WHERE	isbn = 'isbn4';
+
+Requirement2: Modify Cpp to C++ & book price to 400
+
+Query:
+	UPDATE  books
+	SET 	name = 'C++', price = 400
+	WHERE	isbn = 'isbn2'; 
+	
+Requirement3: Add 15 rupees to all books whose price is below 350
+
+Query:
+	UPDATE  books
+	SET	price = price + 15
+	WHERE 	price < 350;
+
+Requirement4: Subtract 50 rupees from all books 
+
+Query:
+	UPDATE  books
+	SET	price = price - 50;
+
+
+Requirement5: Deposit 5k to 98491 phone number
+
+Query:
+	UPDATE pp_users
+	SET amount = amount + 5000 , modified_at = CURRENT_TIMESTAMP
+	WHERE phonenumber = 98491;
+
+Requirement6: Withdraw 15k from 98493 phone number
+
+Query:
+	UPDATE pp_users
+	SET amount = amount - 15000 , modified_at = CURRENT_TIMESTAMP
+	WHERE phonenumber = 98493;	
+
+Requirement7: Transfer 150 rupees from 98492 number to 98491 number
+
+Debit Query:
+
+Credit Query:
+	
+
+================================================================================================================
+6th June:
+================================================================================================================
+
+
+CREATE TABLE EMPLOYEES (
+    ID     	INT 		PRIMARY KEY,
+    NAME    VARCHAR(50),
+    DEPT 	VARCHAR(30),
+    SALARY  FLOAT,
+    CITY    VARCHAR(30)
+);
+
+INSERT INTO EMPLOYEES VALUES (101, 'Alice',   'HR',        50000, 'Bangalore');
+INSERT INTO EMPLOYEES VALUES (102, 'Bob',     'Finance',   60000, 'Mumbai');
+INSERT INTO EMPLOYEES VALUES (103, 'Charlie', 'IT',        70000, 'Hyderabad');
+INSERT INTO EMPLOYEES VALUES (104, 'David',   'IT',        72000, 'Chennai');
+INSERT INTO EMPLOYEES VALUES (105, 'Eva',     'Marketing', 55000, 'Pune');
+INSERT INTO EMPLOYEES VALUES (106, 'Frank',   'Finance',   58000, 'Delhi');
+INSERT INTO EMPLOYEES VALUES (107, 'Grace',   'HR',        53000, 'Bangalore');
+INSERT INTO EMPLOYEES VALUES (108, 'Henry',   'IT',        75000, 'Kolkata');
+INSERT INTO EMPLOYEES VALUES (109, 'Irene',   'Marketing', 56000, 'Pune');
+INSERT INTO EMPLOYEES VALUES (110, 'John',    'Finance',   59000, 'Mumbai');
+
+SELECT * FROM employees;
+
+
+====================================================
+8th june
+====================================================
+
+CREATE TABLE Products
+(
+    ProductID INT PRIMARY KEY,
+    ProductName VARCHAR(50),
+    Price DECIMAL(10,2),
+    Color VARCHAR(20),
+    Availability VARCHAR(15),
+    Category VARCHAR(30),
+    StockQty INT,
+    Brand VARCHAR(30)
+);
+
+
+INSERT INTO Products VALUES
+(101, 'Laptop',      55000, 'Black',  'Available',     'Electronics', 15, 'Dell');
+
+INSERT INTO Products VALUES
+(102, 'Mouse',        800,  'Black',  'Available',     'Accessories', 50, 'Logitech');
+
+INSERT INTO Products VALUES
+(103, 'Keyboard',    1500,  'White',  'Available',     'Accessories', 30, 'HP');
+
+INSERT INTO Products VALUES
+(104, 'Monitor',    12000,  'Black',  'Out of Stock',  'Electronics',  0, 'Samsung');
+
+INSERT INTO Products VALUES
+(105, 'Printer',     7000,  NULL,     'Available',     'Electronics', 10, 'Canon');
+
+INSERT INTO Products VALUES
+(106, 'Speaker',     2500,  'Blue',   'Available',     'Audio',       25, 'JBL');
+
+INSERT INTO Products VALUES
+(107, 'Headphones',  3500,  'Red',    'Out of Stock',  'Audio',        0, 'Sony');
+
+INSERT INTO Products VALUES
+(108, 'Webcam',      2200,  NULL,     'Available',     'Accessories', 12, 'Logitech');
+
+INSERT INTO Products VALUES
+(109, 'Tablet',     18000,  'Silver', 'Available',     'Electronics',  8, 'Lenovo');
+
+INSERT INTO Products VALUES
+(110, 'SmartWatch',  9000,  'Black',  'Available',     'Wearables',   20, NULL);
+
+Commit;
+
+Select * from Products;
+
+====================================================
+9th june
+====================================================
+drop table employee;
+CREATE TABLE employee
+  (
+     name   VARCHAR(10) NOT NULL,
+     age    INT NOT NULL CHECK(age>0 AND age<100),
+     salary INT NOT NULL CHECK(salary>0),
+     dept   VARCHAR(10) NOT NULL,
+     city   VARCHAR(10) NOT NULL,
+     userid VARCHAR(15) PRIMARY KEY,
+     pswd   VARCHAR(10) NOT NULL,
+     mailid VARCHAR(30) NOT NULL UNIQUE,
+	 gender VARCHAR(6) NOT NULL
+  ); 
+insert into employee values('L Ajay',31,24000,'cse','hyd','ajay','qwerty','ajay@gmail.com','male');
+insert into employee values('K Depak',33,56000,'eee','pune','depak','12345','depak@gmail.com','male');
+insert into employee values('H Venu',28,44000,'cse','hyd','venu','vn55','venu1@gmail.com','male');
+insert into employee values('D Sanjay',36,50000,'ece','chennai','sanju','uh1190','sanjay@gmail.com','male');
+insert into employee values('T Vijaya',41,78000,'eee','pune','vijaya','vj7711','vijju@gmail.com','female');
+insert into employee values('L Siri',29,44000,'ece','pune','siri','siri11','siri@gmail.com','female');
+insert into employee values('S Zuned',31,26000,'cse','hyd','zuned','zunnu768','zuned@gmail.com','male');
+insert into employee values('M Saziya',26,34000,'cse','hyd','sazia','guru','sazia@gmail.com','female');
+insert into employee values('M Rohith',26,50000,'ece','chennai','rohit','rohit11','rohit@gmail.com','male');
+insert into employee values('P Vedha',31,88000,'cse','hyd','vedha','guessit','vedha@gmail.com','female');
+commit;
+select * from employee;
+
+
+
+====================================================
+10th june
+====================================================
+Reference Table for SET operators:
+============================================================================================
+
+	drop table cust_jan;
+	drop table cust_feb;
+	
+	create table cust_jan(id INT primary key,name varchar(10) not null);
+	insert into cust_jan values(1,'Deepa');
+	insert into cust_jan values(2,'Vedha');
+
+	create table cust_feb(id INT primary key,name varchar(10) not null);
+	insert into cust_feb values(2,'Vedha');
+	insert into cust_feb values(3,'Sri');
+	
+	create table cust_mar(id INT primary key,name varchar(10) not null);
+	insert into cust_mar values(2,'Vedha');
+	insert into cust_mar values(4,'Sindhu');
+	
+	commit;
+	
+	select * from cust_jan;
+	select * from cust_feb;
+	select * from cust_mar;
+	
+	
+	desc cust_jan;
+	desc cust_feb;
+	
+============================================================================================
+Reference Table for Joins:
+============================================================================================
+
+	create table students_data(sid INT primary key,name varchar(10) not null,age INT not null);
+	insert into students_data values(501,'Depak',23);
+	insert into students_data values(502,'Arun',22);
+	insert into students_data values(503,'Vijay',20);
+	insert into students_data values(504,'Kiran',24);
+	insert into students_data values(505,'Yuva',22);
+	insert into students_data values(506,'Rama',20);
+
+	create table students_add(sid INT primary key,city varchar(10) not null);
+	insert into students_add values(501,'Pune');
+	insert into students_add values(502,'Delhi');
+	insert into students_add values(504,'Hyd');
+	insert into students_add values(507,'Pune');
+	insert into students_add values(508,'Wgl');
+	
+	commit;
+	select * from students_data;
+	select * from students_add;
+	
+	
+=======================================================================
+
+
+====================================================
+12th june => Self Join
+====================================================
+CREATE TABLE emp (
+    emp_id INT PRIMARY KEY,
+    emp_name VARCHAR(50),
+    dob DATE
+);
+
+INSERT INTO emp (emp_id, emp_name, dob) VALUES
+(1, 'John',  '1990-05-15'),
+(2, 'Alice', '1992-08-20'),
+(3, 'Bob',   '1990-05-15'),
+(4, 'David', '1988-12-10'),
+(5, 'Emma',  '1992-08-20'),
+(6, 'Frank', '1995-03-25');
+
+commit;
+select * from emp;
+
+------------------------------------------------------------------------------------------------
+15th June:
+------------------------------------------------------------------------------------------------
+DROP TABLE employees;
+
+CREATE TABLE employees (
+    id INT PRIMARY KEY,
+    name VARCHAR(100),
+    department VARCHAR(50),
+    salary DECIMAL(10,2)
+);
+
+SET SESSION cte_max_recursion_depth = 10000;
+
+
+INSERT INTO employees (id, name, department, salary)
+SELECT *
+FROM (
+    WITH RECURSIVE numbers AS (
+        SELECT 1 AS n
+        UNION ALL
+        SELECT n + 1
+        FROM numbers
+        WHERE n < 10000
+    )
+    SELECT
+        n,
+        CONCAT('Employee_', n),
+        CASE MOD(n, 5)
+            WHEN 0 THEN 'IT'
+            WHEN 1 THEN 'HR'
+            WHEN 2 THEN 'Finance'
+            WHEN 3 THEN 'Sales'
+            ELSE 'Admin'
+        END,
+        30000 + MOD(n * 137, 70000)
+    FROM numbers
+) AS x;
+
+SELECT COUNT(*)
+FROM employees;
+
+

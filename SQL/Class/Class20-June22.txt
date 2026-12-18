@@ -1,0 +1,192 @@
+=====================================================================
+What is SQL/PSM?
+=====================================================================
+
+Answer:
+SQL/PSM (Persistent Stored Modules) is the SQL standard for writing procedural programs inside the database. In MySQL, features such as Stored Procedures, Functions, Triggers, Variables, Loops, Cursors, and Exception Handling are implemented using SQL/PSM concepts.
+
+Simple Rule to Remember
+Oracle → PL/SQL
+MySQL → SQL/PSM
+
+=====================================================================
+SQL Drawbacks:
+	SQL cannot support variable declaration and control statements
+	SQL cannot multiple queries at a time
+	SQL cannot support query re-usability
+
+PSM Adv:
+
+	1.Procedures
+	2.Functions
+	3.Triggers
+	4.Cursors
+
+Procedures:
+==========
+A Procedure is a block of Re-usable SQL Statements
+
+1)Syntax to Creation of Procedure
+
+DELIMITER //
+create procedure procedure_name()
+	BEGIN
+		-- BODY  : SQL Statements
+	END //
+DELIMITER ;	
+
+2)Syntax to Usage of Procedure
+
+call procedure_name();
+=====================================================
+Example1: Create a procedure which will show message
+=====================================================
+DELIMITER //
+create procedure showMessage()
+	BEGIN
+		SELECT "Good Evening Students";
+	END //
+DELIMITER;
+
+call showMessage();
+
+
+DELIMITER //
+CREATE PROCEDURE sayGM()
+BEGIN
+SELECT "Welcome Students" AS message;
+END //
+DELIMITER ;
+
+call sayGM();
+
+
+=====================================================
+Example2: Create a procedure Addition of 2 numbers : Without parameters
+=====================================================
+
+DELIMITER //
+CREATE PROCEDURE add_numbers()
+BEGIN
+DECLARE a INT DEFAULT 10;
+DECLARE b INT DEFAULT 20;
+SELECT a+b AS Result;
+END //
+DELIMITER ;
+
+call add_numbers();
+
+=====================================================
+Example3: Create a procedure Addition of 2 numbers : With parameters
+=====================================================
+
+DELIMITER //
+CREATE PROCEDURE addTwonumbers(IN a int,IN b int)
+BEGIN
+SELECT a+b AS Result;
+END //
+DELIMITER ;
+
+call addTwonumbers(10,150);
+call addTwonumbers(100,250);
+
+
+=====================================================
+Example4: Create a procedure to demonstrate IF-ELSE
+=====================================================
+
+DELIMITER //
+CREATE PROCEDURE checkSign(IN num int)
+BEGIN
+IF num>0 then
+SELECT "Positive" AS Result;
+ELSE
+SELECT "Negative" AS Result;
+END IF;
+END //
+DELIMITER ;
+
+call checkSign(10);
+call checkSign(-20);
+
+=====================================================
+Example5: Create a procedure to demonstrate WHILE LOOP
+=====================================================
+
+DELIMITER //
+CREATE PROCEDURE showSeries()
+BEGIN
+DECLARE i int default 1;
+WHILE i<=5 DO
+SELECT i;
+SET i=i+1;
+END WHILE;
+END //
+DELIMITER ;
+
+call showSeries();
+
+=====================================================
+Example6: Create a procedure to demonstrate RUN multiple SQL queries
+=====================================================
+
+DELIMITER //
+CREATE PROCEDURE saveBooks()
+BEGIN
+insert into books(isbn,name,price) values('is1','book1',100);
+insert into books(isbn,name,price) values('is2','book2',200);
+insert into books(isbn,name,price) values('is3','book3',300);
+END //
+DELIMITER ;
+
+call saveBooks();
+
+=====================================================
+Example7: Create a procedure to demonstrate query re-usability
+=====================================================
+
+DELIMITER //
+CREATE PROCEDURE saveBook(IN p1 varchar(10),IN p2 varchar(10),IN p3 int)
+BEGIN
+insert into books(isbn,name,price) values(p1,p2,p3);
+END //
+DELIMITER ;
+
+call saveBook('b1','Telugu',6000);
+call saveBook('b2','English',7000);
+
+
+=====================================================
+Example7: Create a procedure to demonstrate query re-usability
+=====================================================
+
+DELIMITER //
+CREATE PROCEDURE deleteBook(IN p1 varchar(10))
+BEGIN
+delete from books where isbn=p1;
+END //
+DELIMITER ;
+
+call deleteBook('b1');
+call deleteBook('b2');
+
+=====================================================
+Example7: Create a procedure to demonstrate OUT parameter
+=====================================================
+
+DELIMITER //
+
+CREATE PROCEDURE getBookCount(OUT total INT)
+BEGIN
+    SELECT COUNT(*) INTO total FROM books;
+END //
+
+DELIMITER ;
+
+
+### Calling the procedure
+
+CALL getBookCount(@count);
+SELECT @count;
+
+

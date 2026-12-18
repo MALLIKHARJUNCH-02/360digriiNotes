@@ -1,0 +1,35 @@
+ER Diagram:
+===========
+Entity Relationship(Association) Diagram
+
+1.One to One 
+
+	Student	--->  Aadhar
+
+2.One to Many  / Many to One
+
+	Customer --->  Product
+
+3.Many to Many 
+
+	Course   ---> Student
+
+
+
+Keys in DBMS:
+=============
+
+Key : A Key is a column it is used to identify a row uniquley in the table.
+
+1.Primary Key 
+2.Foreign Key 
+
+3.Super Key
+4.Alternate Key
+5.Composite Key
+6.Candidate Key
+
+
+
+Introduction of NF(Normal Forms):
+=================================

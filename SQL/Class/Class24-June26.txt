@@ -1,0 +1,73 @@
+===================================================================================================
+Today Topics:	Anomalies, NF
+===================================================================================================
+
+Reference Table for NF:
+=======================
+
+
+	CREATE TABLE studentcoursesinfo
+  (
+     sid 		INT,
+	 name 		VARCHAR(10),
+	 courseid   INT,
+     coursename VARCHAR(10),
+	 coursefee 	FLOAT,
+	 fid  		INT,
+	 FName 		VARCHAR(10),
+	 Exp 		INT
+  );
+
+
+
+insert into studentcoursesinfo values(1,'Jim',101,'Java',50000,501,'Ajay',4);
+insert into studentcoursesinfo values(2,'James',102,'Python',60000,502,'Tarun',5);
+insert into studentcoursesinfo values(3,'Ronda',101,'Java',50000,501,'Ajay',4);
+insert into studentcoursesinfo values(4,'Nazmu',101,'Java',50000,501,'Ajay',4);
+
+select * from studentcoursesinfo;
+
+
+Why do we need Normalization?
+
+The main reason for normalizing the tables is removing these anomalies. Failure to eliminate anomalies leads to data redundancy and can cause data integrity and other problems as the database grows. Normalization consists of a series of guidelines that helps to guide you in creating a good database structure.
+
+
+Data modification anomalies can be categorized into three types:
+
+Insertion Anomaly: Insertion Anomaly refers to when one cannot insert a new tuple into a relationship due to lack of data.
+Deletion Anomaly: The delete anomaly refers to the situation where the deletion of data results in the unintended loss of some other important data.
+Updatation Anomaly: The update anomaly is when an update of a single data value requires multiple rows of data to be updated.
+
+Anomalies:
+----------
+Def:
+	Anomaly is a fault/defect occures in databases because of poor db design.
+
+1.Insertion Anomaly
+	Occures during insertion
+2.Updation Anomaly
+	Occures during updation
+3.Deletion Anomaly
+	Occures during deletion
+
+
+Unable to insert a row without presence other inputs
+Updating 1 row multiple places
+Some data is deleted with deletion of other data
+
+Solution:
+--------
+	Normalization  / Decomposition
+
+Dividing main  table into multiple tables.
+
+
+Types:
+=====
+1NF	-contains an atomic value
+2NF	-fully functional dependency
+3NF	-no transition dependency
+BCNF-Boyce Codd's normal form
+4NF	-no multi-valued dependency
+5NF	-not contain any join dependency

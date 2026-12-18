@@ -1,0 +1,24 @@
+import java.util.*;
+
+public class Test {
+        public static void main(String args[]) {
+                Scanner sc = new Scanner(System.in);
+
+                System.out.println("Enter The character : ");
+                char ch = sc.next().charAt(0);
+
+                char lowerch = Character.toLowerCase(ch);
+
+                if (lowerch >= 'a' && lowerch <= 'z') {
+                        if (lowerch == 'a' || lowerch == 'e' || lowerch == 'i' || lowerch == 'o' || lowerch == 'u') {
+                                System.out.println(lowerch + " Is Vowel");
+                        } else {
+                                System.out.println(lowerch + " is consonant");
+                        }
+                } else {
+                        System.out.println("No valid Input");
+                }
+
+                sc.close();
+        }
+}

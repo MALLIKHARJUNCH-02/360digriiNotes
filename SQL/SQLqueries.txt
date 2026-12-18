@@ -1,0 +1,315 @@
+Employee Table
+--------------
+
+Create table employees
+(
+	Id int primary key auto_increment,
+	Name varchar(10) not null,
+	Age int not null check(age >0 and age <100),
+	Address varchar(20) not null,
+	Salary float not null check(salary > 0 and salary < 100000),
+);
+
+Insert into employees (name, age, address, salary)
+Values
+	('Ramesh', 32, 'Ahmedabad', 2000.00),
+	('Khilan', 25, 'Delhi', 1500.00),
+	('Kaushik', 23, 'Kota', 2000.00),
+	('Chaitali', 25, 'Mumbai', 6500.00),
+	('Hardik', 27, 'Bhopal', 8500.00),
+	('Komal', 22, 'MP', 4500.00),
+	('Muffy', 24, 'Indore', 10000.00),
+;
+
+
+After formatting :
+------------------
+
+CREATE TABLE employees 
+(
+	Id int primary key auto_increment, 
+	Name varchar(10) not null,
+	Age int not null check(age >0 AND age <100),
+	Address varchar(20) not null, 
+	Salary float not null check(salary > 0 AND salary < 100000)
+);
+
+INSERT INTO employees (name, age, address, salary)
+VALUES
+ 	('Ramesh', 32, 'Ahmedabad', 2000.00), 
+	('Khilan', 25, 'Delhi', 1500.00), 
+	('Kaushik', 23, 'Kota', 2000.00), 
+	('Chaitali', 25, 'Mumbai', 6500.00), 
+	('Hardik', 27, 'Bhopal', 8500.00), 
+	('Komal', 22, 'MP', 4500.00), 
+	('Muffy', 24, 'Indore', 10000.00)
+;
+
+
+Courses :
+---------
+
+create table courses
+(
+	courseId varchar(4) primary key,
+	courseName vaechar(10) not null unique
+);
+
+insert into courses (coursed, courseName)
+values
+	('A004', 'Accounts'),
+	('C002', 'Computing'),
+	('P301', 'History'),
+	('S042', 'Short Course')
+;
+
+
+After formatting :
+------------------
+
+
+CREATE TABLE courses ( courseId varchar(4) primary key, courseName varchar(20) not null unique );
+INSERT INTO courses (courseId, courseName)
+VALUES 
+	('A004', 'Accounts'),
+	('C002', 'Computing'),
+	('P301', 'History'), 
+	('S042', 'Short Course') 
+;
+
+
+Students:
+---------
+
+
+create table students
+(
+	studentId varchar(20) primary key,
+	firstName varchar(20) not null,
+	lastName varchar(20) not null,
+	courseId varchar(4),
+	foreign key(courseId) references courses(courseId)	
+);
+
+
+insert into students(studentId, firstName, lastName, courseid)
+values
+	('L0002345', 'Jim', 'Black', 'C002'),
+	('L0001245', 'James', 'Harradine', 'A004'),
+	('L0002349', 'Amanda', 'Holland', 'C002'),
+	('L0001198', 'Simon', 'McCloud', 'S042')
+;
+
+
+
+After formatting :
+------------------
+
+CREATE TABLE students 
+( 
+	studentId varchar(20) primary key,
+	firstName varchar(20) not null,
+	lastName varchar(20) not null,
+	courseId varchar(4),
+	foreign key(courseId) references courses(courseId) 
+);
+
+INSERT INTO students(studentId, firstName, lastName, courseid)
+VALUES 
+	('L0002345', 'Jim', 'Black', 'C002'),
+	('L0001245', 'James', 'Harradine', 'A004'), 
+	('L0002349', 'Amanda', 'Holland', 'C002'), 
+	('L0001198', 'Simon', 'McCloud', 'S042') 
+;
+
+
+
+
+
+
+A great way to practice SQL is to create **2 large, realistic tables** with relationships, enough columns, and thousands of rows.
+
+## Database: Employee Management System
+
+### Table 1: employees
+
+```sql
+CREATE TABLE employees (
+    employee_id SERIAL PRIMARY KEY,
+    first_name VARCHAR(50),
+    last_name VARCHAR(50),
+    gender VARCHAR(10),
+    email VARCHAR(100) UNIQUE,
+    phone VARCHAR(20),
+    date_of_birth DATE,
+    hire_date DATE,
+    department VARCHAR(50),
+    job_title VARCHAR(100),
+    salary DECIMAL(10,2),
+    bonus DECIMAL(10,2),
+    manager_id INT,
+    city VARCHAR(50),
+    state VARCHAR(50),
+    country VARCHAR(50),
+    postal_code VARCHAR(20),
+    address TEXT,
+    employment_status VARCHAR(20),
+    experience_years INT
+);
+```
+
+### Table 2: projects
+
+```sql
+CREATE TABLE projects (
+    project_id SERIAL PRIMARY KEY,
+    project_name VARCHAR(100),
+    client_name VARCHAR(100),
+    project_manager_id INT,
+    start_date DATE,
+    end_date DATE,
+    budget DECIMAL(15,2),
+    spent_amount DECIMAL(15,2),
+    status VARCHAR(20),
+    priority VARCHAR(20),
+    technology VARCHAR(100),
+    team_size INT,
+    location VARCHAR(50),
+    project_type VARCHAR(50),
+    completion_percentage INT,
+    rating DECIMAL(3,2),
+    revenue_generated DECIMAL(15,2),
+    remarks TEXT,
+    created_at TIMESTAMP,
+    updated_at TIMESTAMP
+);
+```
+
+---
+
+## Generate 10,000 Employees
+
+### PostgreSQL
+
+```sql
+INSERT INTO employees (
+    first_name,last_name,gender,email,phone,date_of_birth,
+    hire_date,department,job_title,salary,bonus,
+    manager_id,city,state,country,postal_code,address,
+    employment_status,experience_years
+)
+SELECT
+    'Employee'||g,
+    'Last'||g,
+    CASE WHEN random() > 0.5 THEN 'Male' ELSE 'Female' END,
+    'employee'||g||'@gmail.com',
+    '987654'||LPAD(g::text,4,'0'),
+    DATE '1980-01-01' + (random()*10000)::INT,
+    DATE '2010-01-01' + (random()*5000)::INT,
+    (ARRAY['IT','HR','Finance','Marketing','Sales'])[floor(random()*5+1)],
+    (ARRAY['Developer','Tester','Manager','Analyst','Designer'])[floor(random()*5+1)],
+    30000 + random()*150000,
+    random()*50000,
+    floor(random()*100+1),
+    (ARRAY['Hyderabad','Mumbai','Delhi','Bangalore','Chennai'])[floor(random()*5+1)],
+    (ARRAY['TS','MH','DL','KA','TN'])[floor(random()*5+1)],
+    'India',
+    floor(random()*900000+100000),
+    'Address '||g,
+    (ARRAY['Active','Inactive','On Leave'])[floor(random()*3+1)],
+    floor(random()*20)
+FROM generate_series(1,10000) g;
+```
+
+---
+
+## Generate 10,000 Projects
+
+### PostgreSQL
+
+```sql
+INSERT INTO projects (
+    project_name,client_name,project_manager_id,
+    start_date,end_date,budget,spent_amount,
+    status,priority,technology,team_size,
+    location,project_type,completion_percentage,
+    rating,revenue_generated,remarks,
+    created_at,updated_at
+)
+SELECT
+    'Project '||g,
+    'Client '||g,
+    floor(random()*1000+1),
+    DATE '2022-01-01' + (random()*1000)::INT,
+    DATE '2024-01-01' + (random()*1000)::INT,
+    random()*10000000,
+    random()*5000000,
+    (ARRAY['Completed','Ongoing','Pending'])[floor(random()*3+1)],
+    (ARRAY['High','Medium','Low'])[floor(random()*3+1)],
+    (ARRAY['Java','Python','React','Node','Angular'])[floor(random()*5+1)],
+    floor(random()*50+1),
+    (ARRAY['India','USA','UK','Canada','Germany'])[floor(random()*5+1)],
+    (ARRAY['Web','Mobile','Desktop','Cloud'])[floor(random()*4+1)],
+    floor(random()*100),
+    round((random()*5)::numeric,2),
+    random()*15000000,
+    'Remark '||g,
+    NOW(),
+    NOW()
+FROM generate_series(1,10000) g;
+```
+
+---
+
+## What You Can Practice
+
+With these two tables, you can practice:
+
+* SELECT
+* WHERE
+* ORDER BY
+* LIMIT
+* DISTINCT
+* Aggregate Functions
+
+  * COUNT()
+  * SUM()
+  * AVG()
+  * MIN()
+  * MAX()
+* GROUP BY
+* HAVING
+* INNER JOIN
+* LEFT JOIN
+* RIGHT JOIN
+* SELF JOIN
+* Subqueries
+* Correlated Subqueries
+* Views
+* Indexes
+* Stored Procedures
+* Functions
+* Triggers
+* Window Functions
+
+  * RANK()
+  * DENSE_RANK()
+  * ROW_NUMBER()
+  * LEAD()
+  * LAG()
+* CTEs
+* Recursive CTEs
+* Partitioning
+* Query Optimization
+
+### Even Better
+
+For interview preparation, I recommend creating a **mini-company database** with **5 related tables**:
+
+1. Employees (50,000 rows)
+2. Departments (100 rows)
+3. Projects (10,000 rows)
+4. Customers (20,000 rows)
+5. Orders (100,000 rows)
+
+This setup lets you practice almost every SQL interview question asked by companies.

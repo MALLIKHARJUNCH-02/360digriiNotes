@@ -1,0 +1,19 @@
+===================================================================================
+Update  : It is a DML command used to modify rows info(data) in a table
+===================================================================================
+
+syntax:
+
+	UPDATE <table_name>
+	SET colum1_name = newvalue, colum2_name = newvalue ,....
+	[ WHERE <condition>	];
+	
+
+Select Command:
+===============
+It is a DQL command used to retrieve / fetch row/rows from table.
+
+syntax:
+
+	select column1name,column2name,...... from <tablename>  [where condition] [group by column] [having condition] [order by column];
+	

@@ -1,0 +1,597 @@
+
+CLAUSE1 - WHERE:
+---------------- 
+Used to filter the rows based on condition.
+To prepare condition below operators are should aware.
+
+1.Relational Operators ( <,>,<=,>= , != , <> , =)
+2.Logical Operators    ( and, or , not)
+3.Special Operators    (in,not in,is null,is not null,between, 
+			not between,like, not like)
+
+
+
+///////////////////////////////////////////////////////////
+				TASK DETAILS
+///////////////////////////////////////////////////////////
+
+drop table employee;
+CREATE TABLE employee
+  (
+     name   VARCHAR(10) NOT NULL,
+     age    INT NOT NULL CHECK(age>0 AND age<100),
+     salary INT NOT NULL CHECK(salary>0),
+     dept   VARCHAR(10) NOT NULL,
+     city   VARCHAR(10) NOT NULL,
+     userid VARCHAR(15) PRIMARY KEY,
+     pswd   VARCHAR(10) NOT NULL,
+     mailid VARCHAR(30) NOT NULL UNIQUE,
+	 gender VARCHAR(6) NOT NULL
+  ); 
+insert into employee values('L Ajay',31,24000,'cse','hyd','ajay','qwerty','ajay@gmail.com','male');
+insert into employee values('K Depak',33,56000,'eee','pune','depak','12345','depak@gmail.com','male');
+insert into employee values('H Venu',28,44000,'cse','hyd','venu','vn55','venu1@gmail.com','male');
+insert into employee values('D Sanjay',36,50000,'ece','chennai','sanju','uh1190','sanjay@gmail.com','male');
+insert into employee values('T Vijaya',41,78000,'eee','pune','vijaya','vj7711','vijju@gmail.com','female');
+insert into employee values('L Siri',29,44000,'ece','pune','siri','siri11','siri@gmail.com','female');
+insert into employee values('S Zuned',31,26000,'cse','hyd','zuned','zunnu768','zuned@gmail.com','male');
+insert into employee values('M Saziya',26,34000,'cse','hyd','sazia','guru','sazia@gmail.com','female');
+insert into employee values('M Rohith',26,50000,'ece','chennai','rohit','rohit11','rohit@gmail.com','male');
+insert into employee values('P Vedha',31,88000,'cse','hyd','vedha','guessit','vedha@gmail.com','female');
+commit;
+select * from employee;
+
+========================================================================================
+
+select * from employee;
++----------+-----+--------+------+---------+--------+----------+------------------+--------+
+| name     | age | salary | dept | city    | userid | pswd     | mailid           | gender |
++----------+-----+--------+------+---------+--------+----------+------------------+--------+
+| L Ajay   |  31 |  24000 | cse  | hyd     | ajay   | qwerty   | ajay@gmail.com   | male   |
+| K Depak  |  33 |  56000 | eee  | pune    | depak  | 12345    | depak@gmail.com  | male   |
+| M Rohith |  26 |  50000 | ece  | chennai | rohit  | rohit11  | rohit@gmail.com  | male   |
+| D Sanjay |  36 |  50000 | ece  | chennai | sanju  | uh1190   | sanjay@gmail.com | male   |
+| M Saziya |  26 |  34000 | cse  | hyd     | sazia  | guru     | sazia@gmail.com  | female |
+| L Siri   |  29 |  44000 | ece  | pune    | siri   | siri11   | siri@gmail.com   | female |
+| P Vedha  |  31 |  88000 | cse  | hyd     | vedha  | guessit  | vedha@gmail.com  | female |
+| H Venu   |  28 |  44000 | cse  | hyd     | venu   | vn55     | venu1@gmail.com  | male   |
+| T Vijaya |  41 |  78000 | eee  | pune    | vijaya | vj7711   | vijju@gmail.com  | female |
+| S Zuned  |  31 |  26000 | cse  | hyd     | zuned  | zunnu768 | zuned@gmail.com  | male   |
++----------+-----+--------+------+---------+--------+----------+------------------+--------+
+
+
+TASK4.1:
+
+Requirement: Show all employees names   (Reading one column value)
+
+ select name from employee;
++----------+
+| name     |
++----------+
+| L Ajay   |
+| K Depak  |
+| M Rohith |
+| D Sanjay |
+| M Saziya |
+| L Siri   |
+| P Vedha  |
+| H Venu   |
+| T Vijaya |
+| S Zuned  |
++----------+
+
+Requirement: Show all employees mailid	(Reading one column value)
+
+select mailid from employee;
++------------------+
+| mailid           |
++------------------+
+| ajay@gmail.com   |
+| depak@gmail.com  |
+| rohit@gmail.com  |
+| sanjay@gmail.com |
+| sazia@gmail.com  |
+| siri@gmail.com   |
+| vedha@gmail.com  |
+| venu1@gmail.com  |
+| vijju@gmail.com  |
+| zuned@gmail.com  |
++------------------+
+
+
+Requirement: Show all employees userid and pswd (Reading more than one column values)
+
+select userid,pswd from employee;
++--------+----------+
+| userid | pswd     |
++--------+----------+
+| ajay   | qwerty   |
+| depak  | 12345    |
+| rohit  | rohit11  |
+| sanju  | uh1190   |
+| sazia  | guru     |
+| siri   | siri11   |
+| vedha  | guessit  |
+| venu   | vn55     |
+| vijaya | vj7711   |
+| zuned  | zunnu768 |
++--------+----------+
+
+Requirement: Show all employees userid,salary and dept(Reading more than one column values)
+
+ select userid,salary,dept from employee;
++--------+--------+------+
+| userid | salary | dept |
++--------+--------+------+
+| ajay   |  24000 | cse  |
+| depak  |  56000 | eee  |
+| rohit  |  50000 | ece  |
+| sanju  |  50000 | ece  |
+| sazia  |  34000 | cse  |
+| siri   |  44000 | ece  |
+| vedha  |  88000 | cse  |
+| venu   |  44000 | cse  |
+| vijaya |  78000 | eee  |
+| zuned  |  26000 | cse  |
++--------+--------+------+
+
+Requirement: Show all employee details
+
+select * from employee;
++----------+-----+--------+------+---------+--------+----------+------------------+--------+
+| name     | age | salary | dept | city    | userid | pswd     | mailid           | gender |
++----------+-----+--------+------+---------+--------+----------+------------------+--------+
+| L Ajay   |  31 |  24000 | cse  | hyd     | ajay   | qwerty   | ajay@gmail.com   | male   |
+| K Depak  |  33 |  56000 | eee  | pune    | depak  | 12345    | depak@gmail.com  | male   |
+| M Rohith |  26 |  50000 | ece  | chennai | rohit  | rohit11  | rohit@gmail.com  | male   |
+| D Sanjay |  36 |  50000 | ece  | chennai | sanju  | uh1190   | sanjay@gmail.com | male   |
+| M Saziya |  26 |  34000 | cse  | hyd     | sazia  | guru     | sazia@gmail.com  | female |
+| L Siri   |  29 |  44000 | ece  | pune    | siri   | siri11   | siri@gmail.com   | female |
+| P Vedha  |  31 |  88000 | cse  | hyd     | vedha  | guessit  | vedha@gmail.com  | female |
+| H Venu   |  28 |  44000 | cse  | hyd     | venu   | vn55     | venu1@gmail.com  | male   |
+| T Vijaya |  41 |  78000 | eee  | pune    | vijaya | vj7711   | vijju@gmail.com  | female |
+| S Zuned  |  31 |  26000 | cse  | hyd     | zuned  | zunnu768 | zuned@gmail.com  | male   |
++----------+-----+--------+------+---------+--------+----------+------------------+--------+
+
+
+
+Working aggrigate function in SQL:
+==================================
+
+1.max(columnname)			:  Return maximum value in all rows 
+2.min(columnname)			:  Return minimum value in all rows 
+3.sum(columnname)			:  Return sum of all values in all rows 
+4.avg(columnname)			:  Return average of all values in all rows 
+5.count(columnname)			:  Return number of rows
+
+TASK4.2:
+
+Requirement1: Show highest salary in employees table
+
+select max(salary) from employee;
++-------------+
+| max(salary) |
++-------------+
+|       88000 |
++-------------+
+
+Requirement2: Show lowest salary in employees table
+
+select min(salary) from employee;
++-------------+
+| min(salary) |
++-------------+
+|       24000 |
++-------------+
+
+Requirement3: Show sum of all salares in employees table
+
+
+select sum(salary) from employee;
++-------------+
+| sum(salary) |
++-------------+
+|      494000 |
++-------------+
+
+Requirement4: Show average of all salares in employees table
+
+
+mysql> select avg(salary) from employee;
++-------------+
+| avg(salary) |
++-------------+
+|  49400.0000 |
+
+Requirement5: Show number of rows in employees table
+
+select count(*) from employee;
++----------+
+| count(*) |
++----------+
+|       10 |
++----------+
+
+Requirement6: Show eldest employee age in employees table
+
+
+mysql> select max(age) from employee;
++----------+
+| max(age) |
++----------+
+|       41 |
+
+Requirement7: Show younger employee age in employees table
+
+
+mysql> select min(age) from employee;
++----------+
+| min(age) |
++----------+
+|       26 |
++----------+
+
+Working with Relational operators(<,>,<=,>=,!=,<>,=) in SQL:
+========================================================
+
+TASK4.3:
+
+Requirement1:Show name and age of all employees,  whose salary is below 40000
+
+select name,age from employee where salary < 40000;
++----------+-----+
+| name     | age |
++----------+-----+
+| L Ajay   |  31 |
+| M Saziya |  26 |
+| S Zuned  |  31 |
++----------+-----+
+
+Requirement2:Show name,email of employees, whose salary is above 40000
+
+select name, mailid from employee where salary > 40000;
++----------+------------------+
+| name     | mailid           |
++----------+------------------+
+| K Depak  | depak@gmail.com  |
+| M Rohith | rohit@gmail.com  |
+| D Sanjay | sanjay@gmail.com |
+| L Siri   | siri@gmail.com   |
+| P Vedha  | vedha@gmail.com  |
+| H Venu   | venu1@gmail.com  |
+| T Vijaya | vijju@gmail.com  |
++----------+------------------+
+
+Requirement3:Show all employees details whose salary is 50000 and above
+
+ select * from employee where salary >= 50000;
++----------+-----+--------+------+---------+--------+---------+------------------+--------+
+| name     | age | salary | dept | city    | userid | pswd    | mailid           | gender |
++----------+-----+--------+------+---------+--------+---------+------------------+--------+
+| K Depak  |  33 |  56000 | eee  | pune    | depak  | 12345   | depak@gmail.com  | male   |
+| M Rohith |  26 |  50000 | ece  | chennai | rohit  | rohit11 | rohit@gmail.com  | male   |
+| D Sanjay |  36 |  50000 | ece  | chennai | sanju  | uh1190  | sanjay@gmail.com | male   |
+| P Vedha  |  31 |  88000 | cse  | hyd     | vedha  | guessit | vedha@gmail.com  | female |
+| T Vijaya |  41 |  78000 | eee  | pune    | vijaya | vj7711  | vijju@gmail.com  | female |
++----------+-----+--------+------+---------+--------+---------+------------------+--------+
+
+Requirement4:Show all employees details whose salary is 50000 and below
+
+select * from employee where salary <= 50000;
++----------+-----+--------+------+---------+--------+----------+------------------+--------+
+| name     | age | salary | dept | city    | userid | pswd     | mailid           | gender |
++----------+-----+--------+------+---------+--------+----------+------------------+--------+
+| L Ajay   |  31 |  24000 | cse  | hyd     | ajay   | qwerty   | ajay@gmail.com   | male   |
+| M Rohith |  26 |  50000 | ece  | chennai | rohit  | rohit11  | rohit@gmail.com  | male   |
+| D Sanjay |  36 |  50000 | ece  | chennai | sanju  | uh1190   | sanjay@gmail.com | male   |
+| M Saziya |  26 |  34000 | cse  | hyd     | sazia  | guru     | sazia@gmail.com  | female |
+| L Siri   |  29 |  44000 | ece  | pune    | siri   | siri11   | siri@gmail.com   | female |
+| H Venu   |  28 |  44000 | cse  | hyd     | venu   | vn55     | venu1@gmail.com  | male   |
+| S Zuned  |  31 |  26000 | cse  | hyd     | zuned  | zunnu768 | zuned@gmail.com  | male   |
++----------+-----+--------+------+---------+--------+----------+------------------+--------+
+
+Requirement5:Show all employees details whose salary is 50000 
+
+select * from employee where salary = 50000;
++----------+-----+--------+------+---------+--------+---------+------------------+--------+
+| name     | age | salary | dept | city    | userid | pswd    | mailid           | gender |
++----------+-----+--------+------+---------+--------+---------+------------------+--------+
+| M Rohith |  26 |  50000 | ece  | chennai | rohit  | rohit11 | rohit@gmail.com  | male   |
+| D Sanjay |  36 |  50000 | ece  | chennai | sanju  | uh1190  | sanjay@gmail.com | male   |
++----------+-----+--------+------+---------+--------+---------+------------------+--------+
+
+Requirement6:Show all employees details whose salary is other than 50000 
+
+select * from employee where salary != 50000;
+						( or )
+select * from employee where salary <> 50000;
+
++----------+-----+--------+------+------+--------+----------+-----------------+--------+
+| name     | age | salary | dept | city | userid | pswd     | mailid          | gender |
++----------+-----+--------+------+------+--------+----------+-----------------+--------+
+| L Ajay   |  31 |  24000 | cse  | hyd  | ajay   | qwerty   | ajay@gmail.com  | male   |
+| K Depak  |  33 |  56000 | eee  | pune | depak  | 12345    | depak@gmail.com | male   |
+| M Saziya |  26 |  34000 | cse  | hyd  | sazia  | guru     | sazia@gmail.com | female |
+| L Siri   |  29 |  44000 | ece  | pune | siri   | siri11   | siri@gmail.com  | female |
+| P Vedha  |  31 |  88000 | cse  | hyd  | vedha  | guessit  | vedha@gmail.com | female |
+| H Venu   |  28 |  44000 | cse  | hyd  | venu   | vn55     | venu1@gmail.com | male   |
+| T Vijaya |  41 |  78000 | eee  | pune | vijaya | vj7711   | vijju@gmail.com | female |
+| S Zuned  |  31 |  26000 | cse  | hyd  | zuned  | zunnu768 | zuned@gmail.com | male   |
++----------+-----+--------+------+------+--------+----------+-----------------+--------+
+
+Requirement7:Show all employees details whose belongs to hyd city
+
+
+mysql> select * from employee where city = 'hyd';
++----------+-----+--------+------+------+--------+----------+-----------------+--------+
+| name     | age | salary | dept | city | userid | pswd     | mailid          | gender |
++----------+-----+--------+------+------+--------+----------+-----------------+--------+
+| L Ajay   |  31 |  24000 | cse  | hyd  | ajay   | qwerty   | ajay@gmail.com  | male   |
+| M Saziya |  26 |  34000 | cse  | hyd  | sazia  | guru     | sazia@gmail.com | female |
+| P Vedha  |  31 |  88000 | cse  | hyd  | vedha  | guessit  | vedha@gmail.com | female |
+| H Venu   |  28 |  44000 | cse  | hyd  | venu   | vn55     | venu1@gmail.com | male   |
+| S Zuned  |  31 |  26000 | cse  | hyd  | zuned  | zunnu768 | zuned@gmail.com | male   |
++----------+-----+--------+------+------+--------+----------+-----------------+--------+
+
+Requirement8:Show all employees details whose belongs to eee department
+
+
+mysql> select * from employee where dept = 'eee';
++----------+-----+--------+------+------+--------+--------+-----------------+--------+
+| name     | age | salary | dept | city | userid | pswd   | mailid          | gender |
++----------+-----+--------+------+------+--------+--------+-----------------+--------+
+| K Depak  |  33 |  56000 | eee  | pune | depak  | 12345  | depak@gmail.com | male   |
+| T Vijaya |  41 |  78000 | eee  | pune | vijaya | vj7711 | vijju@gmail.com | female |
++----------+-----+--------+------+------+--------+--------+-----------------+--------+
+
+Requirement9:Show all employees details whose belongs to pune city 
+
+
+mysql> select * from employee where city = 'pune';
++----------+-----+--------+------+------+--------+--------+-----------------+--------+
+| name     | age | salary | dept | city | userid | pswd   | mailid          | gender |
++----------+-----+--------+------+------+--------+--------+-----------------+--------+
+| K Depak  |  33 |  56000 | eee  | pune | depak  | 12345  | depak@gmail.com | male   |
+| L Siri   |  29 |  44000 | ece  | pune | siri   | siri11 | siri@gmail.com  | female |
+| T Vijaya |  41 |  78000 | eee  | pune | vijaya | vj7711 | vijju@gmail.com | female |
++----------+-----+--------+------+------+--------+--------+-----------------+--------+
+
+Requirement10:Show all employees details whose belongs to chennai  city
+
+
+mysql> select * from employee where city = 'chennai';
++----------+-----+--------+------+---------+--------+---------+------------------+--------+
+| name     | age | salary | dept | city    | userid | pswd    | mailid           | gender |
++----------+-----+--------+------+---------+--------+---------+------------------+--------+
+| M Rohith |  26 |  50000 | ece  | chennai | rohit  | rohit11 | rohit@gmail.com  | male   |
+| D Sanjay |  36 |  50000 | ece  | chennai | sanju  | uh1190  | sanjay@gmail.com | male   |
++----------+-----+--------+------+---------+--------+---------+------------------+--------+
+
+Requirement11:Show all employees details whose belongs to cse department 
+
+
+mysql> select * from employee where dept = 'cse';
++----------+-----+--------+------+------+--------+----------+-----------------+--------+
+| name     | age | salary | dept | city | userid | pswd     | mailid          | gender |
++----------+-----+--------+------+------+--------+----------+-----------------+--------+
+| L Ajay   |  31 |  24000 | cse  | hyd  | ajay   | qwerty   | ajay@gmail.com  | male   |
+| M Saziya |  26 |  34000 | cse  | hyd  | sazia  | guru     | sazia@gmail.com | female |
+| P Vedha  |  31 |  88000 | cse  | hyd  | vedha  | guessit  | vedha@gmail.com | female |
+| H Venu   |  28 |  44000 | cse  | hyd  | venu   | vn55     | venu1@gmail.com | male   |
+| S Zuned  |  31 |  26000 | cse  | hyd  | zuned  | zunnu768 | zuned@gmail.com | male   |
++----------+-----+--------+------+------+--------+----------+-----------------+--------+
+
+Requirement12:Show sanjay details 
+
+
+mysql> select * from employee where name = 'd sanjay';
++----------+-----+--------+------+---------+--------+--------+------------------+--------+
+| name     | age | salary | dept | city    | userid | pswd   | mailid           | gender |
++----------+-----+--------+------+---------+--------+--------+------------------+--------+
+| D Sanjay |  36 |  50000 | ece  | chennai | sanju  | uh1190 | sanjay@gmail.com | male   |
++----------+-----+--------+------+---------+--------+--------+------------------+--------+
+
+Working with Logical operators(and,or,not) in SQL:
+========================================================
+
+TASK4.4:
+	
+Requirement:Show all employees details whose belongs to hyd and age is below 30
+
+	
+mysql> select * from employee where city = 'hyd' and age < 30;
++----------+-----+--------+------+------+--------+------+-----------------+--------+
+| name     | age | salary | dept | city | userid | pswd | mailid          | gender |
++----------+-----+--------+------+------+--------+------+-----------------+--------+
+| M Saziya |  26 |  34000 | cse  | hyd  | sazia  | guru | sazia@gmail.com | female |
+| H Venu   |  28 |  44000 | cse  | hyd  | venu   | vn55 | venu1@gmail.com | male   |
++----------+-----+--------+------+------+--------+------+-----------------+--------+
+
+Requirement:Show all employees details whose salares in between 40k and 50k
+	
+	
+mysql> select * from employee where salary >= 40000 and salary <= 50000;
+								(or)
+select * from employee where salary between 40000 and 50000;
+
++----------+-----+--------+------+---------+--------+---------+------------------+--------+
+| name     | age | salary | dept | city    | userid | pswd    | mailid           | gender |
++----------+-----+--------+------+---------+--------+---------+------------------+--------+
+| M Rohith |  26 |  50000 | ece  | chennai | rohit  | rohit11 | rohit@gmail.com  | male   |
+| D Sanjay |  36 |  50000 | ece  | chennai | sanju  | uh1190  | sanjay@gmail.com | male   |
+| L Siri   |  29 |  44000 | ece  | pune    | siri   | siri11  | siri@gmail.com   | female |
+| H Venu   |  28 |  44000 | cse  | hyd     | venu   | vn55    | venu1@gmail.com  | male   |
++----------+-----+--------+------+---------+--------+---------+------------------+--------+
+4 rows in set (0.00 sec)
+	
+Requirement:Show all employees details whose belongs to cse dept and salares in between 40k and 50k
+	
+	
+mysql> select * from employee where dept = 'cse' and salary >= 40000 and salary <= 50000;
+									(or)
+ select * from employee where dept = 'cse' and salary between 40000 and 50000;
+
++--------+-----+--------+------+------+--------+------+-----------------+--------+
+| name   | age | salary | dept | city | userid | pswd | mailid          | gender |
++--------+-----+--------+------+------+--------+------+-----------------+--------+
+| H Venu |  28 |  44000 | cse  | hyd  | venu   | vn55 | venu1@gmail.com | male   |
++--------+-----+--------+------+------+--------+------+-----------------+--------+
+1 row in set (0.00 sec)
+	
+Requirement:Show all male employees details whose belongs to cse dept 
+
+
+mysql> select * from employee where dept = 'cse' and gender = 'male';
++---------+-----+--------+------+------+--------+----------+-----------------+--------+
+| name    | age | salary | dept | city | userid | pswd     | mailid          | gender |
++---------+-----+--------+------+------+--------+----------+-----------------+--------+
+| L Ajay  |  31 |  24000 | cse  | hyd  | ajay   | qwerty   | ajay@gmail.com  | male   |
+| H Venu  |  28 |  44000 | cse  | hyd  | venu   | vn55     | venu1@gmail.com | male   |
+| S Zuned |  31 |  26000 | cse  | hyd  | zuned  | zunnu768 | zuned@gmail.com | male   |
++---------+-----+--------+------+------+--------+----------+-----------------+--------+
+
+Requirement:Show all female employees details whose belongs to hyd
+
+
+mysql> select * from employee where city = 'hyd' and gender = 'female';
++----------+-----+--------+------+------+--------+---------+-----------------+--------+
+| name     | age | salary | dept | city | userid | pswd    | mailid          | gender |
++----------+-----+--------+------+------+--------+---------+-----------------+--------+
+| M Saziya |  26 |  34000 | cse  | hyd  | sazia  | guru    | sazia@gmail.com | female |
+| P Vedha  |  31 |  88000 | cse  | hyd  | vedha  | guessit | vedha@gmail.com | female |
++----------+-----+--------+------+------+--------+---------+-----------------+--------+
+
+Requirement:Show all hyd employees details whose salary is 50k
+
+mysql> select * from employee where city = 'hyd' and salary = 50000;
+Empty set (0.00 sec)
+
+
+Requirement:Show all non hyd employees details 
+
+mysql> select * from employee where city != 'hyd';
++----------+-----+--------+------+---------+--------+---------+------------------+--------+
+| name     | age | salary | dept | city    | userid | pswd    | mailid           | gender |
++----------+-----+--------+------+---------+--------+---------+------------------+--------+
+| K Depak  |  33 |  56000 | eee  | pune    | depak  | 12345   | depak@gmail.com  | male   |
+| M Rohith |  26 |  50000 | ece  | chennai | rohit  | rohit11 | rohit@gmail.com  | male   |
+| D Sanjay |  36 |  50000 | ece  | chennai | sanju  | uh1190  | sanjay@gmail.com | male   |
+| L Siri   |  29 |  44000 | ece  | pune    | siri   | siri11  | siri@gmail.com   | female |
+| T Vijaya |  41 |  78000 | eee  | pune    | vijaya | vj7711  | vijju@gmail.com  | female |
++----------+-----+--------+------+---------+--------+---------+------------------+--------+
+5 rows in set (0.00 sec)
+
+Requirement:Show all non hyd employees details whose salary is 50k
+
+ select * from employee where city != 'hyd' and salary = 50000;
++----------+-----+--------+------+---------+--------+---------+------------------+--------+
+| name     | age | salary | dept | city    | userid | pswd    | mailid           | gender |
++----------+-----+--------+------+---------+--------+---------+------------------+--------+
+| M Rohith |  26 |  50000 | ece  | chennai | rohit  | rohit11 | rohit@gmail.com  | male   |
+| D Sanjay |  36 |  50000 | ece  | chennai | sanju  | uh1190  | sanjay@gmail.com | male   |
++----------+-----+--------+------+---------+--------+---------+------------------+--------+
+2 rows in set (0.00 sec)
+
+Requirement:Show all hyd employees details
+
+
+mysql> select * from employee where city = 'hyd';
++----------+-----+--------+------+------+--------+----------+-----------------+--------+
+| name     | age | salary | dept | city | userid | pswd     | mailid          | gender |
++----------+-----+--------+------+------+--------+----------+-----------------+--------+
+| L Ajay   |  31 |  24000 | cse  | hyd  | ajay   | qwerty   | ajay@gmail.com  | male   |
+| M Saziya |  26 |  34000 | cse  | hyd  | sazia  | guru     | sazia@gmail.com | female |
+| P Vedha  |  31 |  88000 | cse  | hyd  | vedha  | guessit  | vedha@gmail.com | female |
+| H Venu   |  28 |  44000 | cse  | hyd  | venu   | vn55     | venu1@gmail.com | male   |
+| S Zuned  |  31 |  26000 | cse  | hyd  | zuned  | zunnu768 | zuned@gmail.com | male   |
++----------+-----+--------+------+------+--------+----------+-----------------+--------+
+5 rows in set (0.00 sec)
+
+Requirement:Show all hyd,pune employees details
+
+mysql> select * from employee where city = 'hyd' or city = 'pune';
+										(or)
+select * from employee where city in ('hyd', 'pune');
+
++----------+-----+--------+------+------+--------+----------+-----------------+--------+
+| name     | age | salary | dept | city | userid | pswd     | mailid          | gender |
++----------+-----+--------+------+------+--------+----------+-----------------+--------+
+| L Ajay   |  31 |  24000 | cse  | hyd  | ajay   | qwerty   | ajay@gmail.com  | male   |
+| K Depak  |  33 |  56000 | eee  | pune | depak  | 12345    | depak@gmail.com | male   |
+| M Saziya |  26 |  34000 | cse  | hyd  | sazia  | guru     | sazia@gmail.com | female |
+| L Siri   |  29 |  44000 | ece  | pune | siri   | siri11   | siri@gmail.com  | female |
+| P Vedha  |  31 |  88000 | cse  | hyd  | vedha  | guessit  | vedha@gmail.com | female |
+| H Venu   |  28 |  44000 | cse  | hyd  | venu   | vn55     | venu1@gmail.com | male   |
+| T Vijaya |  41 |  78000 | eee  | pune | vijaya | vj7711   | vijju@gmail.com | female |
+| S Zuned  |  31 |  26000 | cse  | hyd  | zuned  | zunnu768 | zuned@gmail.com | male   |
++----------+-----+--------+------+------+--------+----------+-----------------+--------+
+
+Requirement:Show all hyd,pune,chennai employees details
+
+	
+mysql> select * from employee where city = 'hyd' or city = 'pune' or city = 'chennai';
+
+										(or)
+select * from employee where city in ('hyd','pune','chennai');
++----------+-----+--------+------+---------+--------+----------+------------------+--------+
+| name     | age | salary | dept | city    | userid | pswd     | mailid           | gender |
++----------+-----+--------+------+---------+--------+----------+------------------+--------+
+| L Ajay   |  31 |  24000 | cse  | hyd     | ajay   | qwerty   | ajay@gmail.com   | male   |
+| K Depak  |  33 |  56000 | eee  | pune    | depak  | 12345    | depak@gmail.com  | male   |
+| M Rohith |  26 |  50000 | ece  | chennai | rohit  | rohit11  | rohit@gmail.com  | male   |
+| D Sanjay |  36 |  50000 | ece  | chennai | sanju  | uh1190   | sanjay@gmail.com | male   |
+| M Saziya |  26 |  34000 | cse  | hyd     | sazia  | guru     | sazia@gmail.com  | female |
+| L Siri   |  29 |  44000 | ece  | pune    | siri   | siri11   | siri@gmail.com   | female |
+| P Vedha  |  31 |  88000 | cse  | hyd     | vedha  | guessit  | vedha@gmail.com  | female |
+| H Venu   |  28 |  44000 | cse  | hyd     | venu   | vn55     | venu1@gmail.com  | male   |
+| T Vijaya |  41 |  78000 | eee  | pune    | vijaya | vj7711   | vijju@gmail.com  | female |
+| S Zuned  |  31 |  26000 | cse  | hyd     | zuned  | zunnu768 | zuned@gmail.com  | male   |
++----------+-----+--------+------+---------+--------+----------+------------------+--------+
+
+Requirement:Show all non hyd,pune,chennai employees details
+
+	
+mysql> select * from employee where city != 'hyd' and city != 'pune' and city != 'chennai';
+Empty set (0.00 sec)
+
+												( or )
+
+
+mysql> select * from employee where city not in ('hyd', 'pune', 'chennai');
+Empty set (0.01 sec)
+
+
+Requirement:Show all non cse,eee dept employees details
+
+
+	
+mysql> select * from employee where dept not in ('cse', 'eee');
+
+									(or)
+ select * from employee where dept != 'cse' and dept != 'eee';
++----------+-----+--------+------+---------+--------+---------+------------------+--------+
+| name     | age | salary | dept | city    | userid | pswd    | mailid           | gender |
++----------+-----+--------+------+---------+--------+---------+------------------+--------+
+| M Rohith |  26 |  50000 | ece  | chennai | rohit  | rohit11 | rohit@gmail.com  | male   |
+| D Sanjay |  36 |  50000 | ece  | chennai | sanju  | uh1190  | sanjay@gmail.com | male   |
+| L Siri   |  29 |  44000 | ece  | pune    | siri   | siri11  | siri@gmail.com   | female |
++----------+-----+--------+------+---------+--------+---------+------------------+--------+
+3 rows in set (0.00 sec)
+
+
+Requirement:Show all male employees details
+
+	
+mysql> select * from employee where gender = 'male'
+    -> ;
++----------+-----+--------+------+---------+--------+----------+------------------+--------+
+| name     | age | salary | dept | city    | userid | pswd     | mailid           | gender |
++----------+-----+--------+------+---------+--------+----------+------------------+--------+
+| L Ajay   |  31 |  24000 | cse  | hyd     | ajay   | qwerty   | ajay@gmail.com   | male   |
+| K Depak  |  33 |  56000 | eee  | pune    | depak  | 12345    | depak@gmail.com  | male   |
+| M Rohith |  26 |  50000 | ece  | chennai | rohit  | rohit11  | rohit@gmail.com  | male   |
+| D Sanjay |  36 |  50000 | ece  | chennai | sanju  | uh1190   | sanjay@gmail.com | male   |
+| H Venu   |  28 |  44000 | cse  | hyd     | venu   | vn55     | venu1@gmail.com  | male   |
+| S Zuned  |  31 |  26000 | cse  | hyd     | zuned  | zunnu768 | zuned@gmail.com  | male   |
++----------+-----+--------+------+---------+--------+----------+------------------+--------+
+6 rows in set (0.00 sec)

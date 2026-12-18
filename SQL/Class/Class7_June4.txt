@@ -1,0 +1,122 @@
+
+insert command 3 syntaxes:
+==========================
+	- It is a DML command 
+	- Used to create rows inside table
+	
+syntax1: Inserting rows into specific columns ( recommended)
+
+	insert into  <table_name>(column1name,column2name,...)  values (value1,value2,....);
+	
+syntax2: Inserting rows into all columns (not recommended)
+
+	insert into  <table_name> values (value1,value2,....);
+	
+	
+syntax3: Bulk Inserting rows 
+
+	insert into  <table_name>(column1name,column2name,...)  values (value1,value2,....),(value1,value2,....),(value1,value2,....);
+
+Table Name	: books
+Columns 	: id,name,cost
+
+
+Create Query:
+
+	create table books
+	(
+		id		int primary key auto_increment,
+		name 	varchar(20) not null,
+		cost	float not null check(cost>0)
+	);
+
+syntax1: Inserting rows into specific columns ( recommended)
+
+insert into books(name,cost) values('C',200);
+insert into books(cost,name) values(300,'Cpp');
+
+Note: 
+1.Need not declare auto_increment column name and default column names
+2.Order can be customized
+
+syntax2: Inserting rows into all columns (not recommended)
+
+insert into books values(3,'D',400);
+
+Note: 
+1.Must declare auto_increment column name and default column names
+2.Order cannot be customized
+
+syntax3: Bulk Inserting rows 
+
+insert into books(name,cost) values('E',500),('F',500),('G',500);
+
+Drop vs Truncate vs Delete:
+============================
+Truncate 	: It is a DDL command used to REMOVE all rows from the table.
+
+syntax:
+	Truncate table <table_name>;
+
+Example	: Remove all rows from books table 
+Query	: Truncate table books;
+
+Drop 		: It is a DDL command used to REMOVE entire table from DB.
+
+syntax:
+	Drop table <table_name>;
+	
+Example	: Remove books table from batch20 db
+Query	: Truncate table books;
+
+Delete		: It is a DML command used to REMOVE specific row/rows from the table.
+
+syntax:
+	Delete from <table_name>  WHERE <condition>;
+	
+select * from books;
++----+------+------+
+| id | name | cost |
++----+------+------+
+|  1 | C    |  200 |
+|  2 | Cpp  |  300 |
+|  3 | D    |  400 |
+|  4 | E    |  500 |
+|  5 | F    |  500 |
+|  6 | G    |  500 |
++----+------+------+
+
+Example1: Delete D book details
+
+Query : Delete from books  WHERE id=3;
+
+Example2: Delete C,F,G book details
+
+Query : Delete from books  WHERE id IN (1,5,6);
+
+Example3: Delete command without WHERE Clause (Behave as Truncate)
+
+Query : Delete from books;
+====================================================================================
+
+Alter vs Update:
+================
+
+Alter   : It is a DDL command used to modify column info(structure) in a table
+
+Table Name : flights 
+Columns    : id,num,name,capacity
+
+Requirement1: ADD  created_at,updated_at columns
+Requirement2: DROP capacity column
+Requirement3: RENAME num to flight_number
+Requirement4: MODIFY unique constraint to "num" column
+
+syntax:
+
+
+
+
+Update  : It is a DML command used to modify rows info(data) in a table
+
+syntax:

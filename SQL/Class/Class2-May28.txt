@@ -1,0 +1,55 @@
+
+1.What is Table ?
+2.What is Database ?
+3.What is Database Server ?
+4.What is DBMS (Database Management System) ?
+5.What is SQL (Structural Query Language) ?
+
+===================================================================
+Q1.What is a Table ?
+
+Tables are database objects that contain all the data in a database. 
+A table is like a spreadsheet (like Excel) where data is stored in rows and columns.
+
+->Rows represent individual records (one entry of data).
+
+->Columns represent attributes (specific details about the data).
+
+Q2.What is a database in SQL?
+
+A database is a collection of organized data. It stores multiple related tables in one place.
+
+SQL database or relational database is a collection of highly structured tables, wherein each row reflects a data entity, and every column defines a specific information field. 
+
+Databases help us to store, retrieve, and manage data easily and efficiently.
+
+Example:
+
+A school database might have:
+
+    A Students table
+    A Teachers table
+    A Courses table
+	
+    All these tables are part of one database.
+	
+Q3.What is a database server in SQL?
+
+SQL database server is a collection of highly structured databases, wherein all tables are inter-related.
+A Database Server is a computer or software that provides services to store, manage, and access databases.
+
+Ex:
+
+1. Oracle DB Server , MySql DB Server given by Oracle company
+2. MSSQL DB Server given by Microsoft company
+3. IBM DB2 Server given by IBM company
+
+
+Q4.What is DBMS (Database Management System)?
+	It is a Software, which is used to perform CRUD operations on any database server
+
+Q5.What is SQL (Structured Query Language)?
+	 It is a Query Language, which is used to perform CRUD operations
+
+=================================================================================================
+	
